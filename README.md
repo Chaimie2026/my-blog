@@ -61,7 +61,8 @@ Your site is live at https://chaimie2026.github.io/my-blog/
 ```
 ai部署GitHub/
 ├── index.html              首頁（社群入口 + 筆記列表）
-├── about.html              關於頁（個人資料 + 聯絡方式 + 留言板）
+├── about.html              關於頁（個人資料 + 聯絡方式）
+├── comments.html           留言板（Giscus，用 GitHub 帳號留言）
 ├── legal.html              法律資訊與免責聲明
 ├── privacy.html            隱私政策（不採集、不追蹤、不使用 Cookie）
 ├── 404.html                找不到頁面時的提示頁
@@ -127,7 +128,7 @@ ai部署GitHub/
 
 ## 七、留言板（Giscus，用 GitHub 帳號留言）
 
-「關於」頁右側的留言板由 [Giscus](https://giscus.app) 提供：訪客用 GitHub 帳號登入後留言，留言實際存放在倉庫的 Discussions 裡。**不需要伺服器、不需要資料庫、不收集任何個人資料。**
+留言板是獨立頁面 `comments.html`（導覽列與頁尾都連得到），由 [Giscus](https://giscus.app) 提供：訪客用 GitHub 帳號登入後留言，留言實際存放在倉庫的 Discussions 裡。**不需要伺服器、不需要資料庫、不收集任何個人資料。**
 
 ### 目前的設定（已完成）
 
