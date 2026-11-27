@@ -300,6 +300,9 @@ window.SITE_I18N = {
     "comments.pendingNote": "想现在聊？可以到 Discord 社群或 QQ 群 1121370697 找我。",
     "comments.localOnly": "留言板需要在已发布的网站上才会加载；目前是用本地文件打开，所以看不到留言框。网站上线后，这里会出现 GitHub 登录与留言按钮。",
     "community.guestbook": "留言板",
+    "nav.comments": "留言",
+    "comments.pageTitle": "留言板",
+    "comments.pageDesc": "用 GitHub 账号登录就能留言，聊聊游戏、组队或推荐作品。留言会公开显示你的 GitHub 名称与头像。",
 
     /* ---------- 登录确认弹窗 ---------- */
     "consent.title": "留言前请先确认",
@@ -593,6 +596,9 @@ window.SITE_I18N = {
     "comments.pendingNote": "Want to chat now? Find me on the Discord server or in QQ group 1121370697.",
     "comments.localOnly": "The guestbook only loads on the published site. You are viewing local files, so the comment box can't appear yet — once the site is live, GitHub sign-in and the comment form will show up here.",
     "community.guestbook": "Guestbook",
+    "nav.comments": "Comments",
+    "comments.pageTitle": "Guestbook",
+    "comments.pageDesc": "Sign in with GitHub to comment — talk games, find a squad or recommend a title. Your GitHub name and avatar will be shown publicly.",
 
     /* ---------- Consent dialog ---------- */
     "consent.title": "Before you comment",

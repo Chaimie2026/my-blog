@@ -442,6 +442,7 @@
     /* ---------- 登录 / 留言同意弹窗 ---------- */
     var modalEl = null;
     var modalView = "consent";
+    var modalNavigate = false;
 
     var siteBase = function () {
       var s = document.querySelector('script[src$="main.js"]');
@@ -580,9 +581,10 @@
       });
     };
 
-    var openModal = function (view) {
+    var openModal = function (view, navigate) {
       if (!modalEl) modalEl = buildModal();
       modalView = view || "consent";
+      modalNavigate = !!navigate;
       modalEl.removeAttribute("hidden");
       document.body.classList.add("is-modal-open");
       if (modalView === "privacy") {
@@ -596,6 +598,11 @@
 
     var closeModal = function () {
       if (!modalEl) return;
+      if (!hasConsent()) {
+        try {
+          sessionStorage.setItem("site-consent-dismissed", "1");
+        } catch (e) {}
+      }
       modalEl.setAttribute("hidden", "");
       document.body.classList.remove("is-modal-open");
     };
@@ -605,6 +612,7 @@
         localStorage.setItem("site-consent", "1");
       } catch (e) {}
       closeModal();
+      if (!modalNavigate) return;
       var target = document.getElementById("comments");
       if (target) {
         var header = document.querySelector(".site-header");
@@ -614,26 +622,27 @@
           behavior: "smooth"
         });
       } else {
-        location.href = siteBase() + "about.html#comments";
+        location.href = siteBase() + "comments.html";
       }
     };
 
-    /* 触发按钮用事件委托，页头克隆出的图标同样生效 */
+    /* 触发按钮用事件委托：点「使用 GitHub 登入留言」时弹窗，同意后前往留言板 */
     document.addEventListener("click", function (e) {
       var trigger = e.target.closest("[data-consent-open]");
       if (!trigger) return;
       e.preventDefault();
-      openModal("consent");
+      openModal("consent", true);
     });
 
-    /* 窄屏时把社交图标放进展开的菜单里，避免「图标不见了」 */
-    var headerSocial = document.querySelector(".header-social");
-    var siteNav = document.querySelector(".site-nav");
-    if (headerSocial && siteNav) {
-      var navSocial = headerSocial.cloneNode(true);
-      navSocial.className = "header-social header-social--in-nav";
-      navSocial.setAttribute("aria-label", "社群 / Social");
-      siteNav.appendChild(navSocial);
+    /* 进入网页即弹出同意弹窗（已同意过则不再打扰） */
+    var consentDismissed = false;
+    try {
+      consentDismissed = sessionStorage.getItem("site-consent-dismissed") === "1";
+    } catch (e) {}
+    if (!hasConsent() && !consentDismissed) {
+      setTimeout(function () {
+        openModal("consent", false);
+      }, 220);
     }
 
     /* 直接打开带 #comments 的链接时，跳到留言区并避开吸顶页头 */
