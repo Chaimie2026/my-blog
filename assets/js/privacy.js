@@ -1,4 +1,4 @@
-/* 隐私政策正文（三种语言，供 privacy.html 与登录弹窗共用） */
+/* 隐私政策正文（三种语言，供 privacy.html 使用） */
 window.SITE_PRIVACY = {
   "zh-Hant": {
     title: "隱私政策",
@@ -16,26 +16,22 @@ window.SITE_PRIVACY = {
       },
       {
         h: "三、第三方服務",
-        p: "網站由 GitHub Pages 託管，GitHub 可能依其隱私政策記錄訪問日誌（例如 IP 位址、瀏覽器類型）。留言板由 Giscus 提供，需以 GitHub 帳號登入，留言實際存放於本倉庫的 Discussions。此外，本站連結到 Discord、Steam、YouTube、Bilibili、Twitch、X 等平台，這些平台各自的隱私政策與資料處理方式由其自行負責。"
+        p: "網站由 GitHub Pages 託管，GitHub 可能依其隱私政策記錄訪問日誌（例如 IP 位址、瀏覽器類型）。此外，本站連結到 Discord、Steam、YouTube、Bilibili、Twitch、X 等平台，這些平台各自的隱私政策與資料處理方式由其自行負責。"
       },
       {
-        h: "四、留言與公開資訊",
-        p: "使用留言板時，你的 GitHub 使用者名稱與頭像會公開顯示，留言內容也會公開可見。留言可自行在 GitHub 上刪除，或來信要求協助刪除。請勿在留言中留下電話、住址等敏感個人資料。"
+        h: "四、未成年人",
+        p: "未滿 13 歲的使用者請在家長或監護人陪同下使用本站，並遵守你所在國家或地區的法律。"
       },
       {
-        h: "五、未成年人",
-        p: "未滿 13 歲的使用者請在家長或監護人陪同下使用本站；使用 GitHub 帳號與留言功能時，請遵守 GitHub 的最低年齡規定與你所在國家或地區的法律。"
+        h: "五、你的選擇與權利",
+        p: "你可以隨時清除瀏覽器中的本站資料，這不會影響你閱讀本站內容。"
       },
       {
-        h: "六、你的選擇與權利",
-        p: "你可以不同意本政策，仍能完整瀏覽本站所有內容——同意僅在你要使用留言功能時才需要。你可以隨時清除瀏覽器中的本站資料，或來信要求刪除你曾留下的留言。"
+        h: "六、政策更新",
+        p: "本政策如有修訂，會直接更新於本頁並標示日期，不另行通知。若修訂涉及重大變更，會在首頁提示。"
       },
       {
-        h: "七、政策更新",
-        p: "本政策如有修訂，會直接更新於本頁並標示日期，不另行通知。若修訂涉及重大變更，會在首頁或留言板提示。"
-      },
-      {
-        h: "八、聯絡我們",
+        h: "七、聯絡我們",
         p: "對隱私事項有任何疑問，歡迎來信 2727489585@qq.com 或 cn_site811@outlook.com。"
       }
     ]
@@ -57,26 +53,22 @@ window.SITE_PRIVACY = {
       },
       {
         h: "三、第三方服务",
-        p: "网站由 GitHub Pages 托管，GitHub 可能依其隐私政策记录访问日志（例如 IP 地址、浏览器类型）。留言板由 Giscus 提供，需以 GitHub 账号登录，留言实际存放于本仓库的 Discussions。此外，本站链接到 Discord、Steam、YouTube、Bilibili、Twitch、X 等平台，这些平台各自的隐私政策与数据处理方式由其自行负责。"
+        p: "网站由 GitHub Pages 托管，GitHub 可能依其隐私政策记录访问日志（例如 IP 地址、浏览器类型）。此外，本站链接到 Discord、Steam、YouTube、Bilibili、Twitch、X 等平台，这些平台各自的隐私政策与数据处理方式由其自行负责。"
       },
       {
-        h: "四、留言与公开信息",
-        p: "使用留言板时，你的 GitHub 用户名与头像会公开显示，留言内容也会公开可见。留言可自行在 GitHub 上删除，或来信要求协助删除。请勿在留言中留下电话、住址等敏感个人资料。"
+        h: "四、未成年人",
+        p: "未满 13 岁的使用者请在家长或监护人陪同下使用本站，并遵守你所在国家或地区的法律。"
       },
       {
-        h: "五、未成年人",
-        p: "未满 13 岁的使用者请在家长或监护人陪同下使用本站；使用 GitHub 账号与留言功能时，请遵守 GitHub 的最低年龄规定与你所在国家或地区的法律。"
+        h: "五、你的选择与权利",
+        p: "你可以随时清除浏览器中的本站数据，这不会影响你阅读本站内容。"
       },
       {
-        h: "六、你的选择与权利",
-        p: "你可以不同意本政策，仍能完整浏览本站所有内容——同意仅在你要使用留言功能时才需要。你可以随时清除浏览器中的本站数据，或来信要求删除你曾留下的留言。"
+        h: "六、政策更新",
+        p: "本政策如有修订，会直接更新于本页并标示日期，不另行通知。若修订涉及重大变更，会在首页提示。"
       },
       {
-        h: "七、政策更新",
-        p: "本政策如有修订，会直接更新于本页并标示日期，不另行通知。若修订涉及重大变更，会在首页或留言板提示。"
-      },
-      {
-        h: "八、联系我们",
+        h: "七、联系我们",
         p: "对隐私事项有任何疑问，欢迎来信 2727489585@qq.com 或 cn_site811@outlook.com。"
       }
     ]
@@ -98,26 +90,22 @@ window.SITE_PRIVACY = {
       },
       {
         h: "3. Third-party services",
-        p: "The site is hosted on GitHub Pages, and GitHub may keep access logs (such as IP address and browser type) under its own privacy policy. Comments are provided by Giscus and require a GitHub sign-in; comments are stored in this repository's Discussions. The site also links to Discord, Steam, YouTube, Bilibili, Twitch and X, each of which handles data under its own policy."
+        p: "The site is hosted on GitHub Pages, and GitHub may keep access logs (such as IP address and browser type) under its own privacy policy. The site also links to Discord, Steam, YouTube, Bilibili, Twitch and X, each of which handles data under its own policy."
       },
       {
-        h: "4. Comments & public information",
-        p: "When you comment, your GitHub username and avatar are shown publicly, and so is your message. You can delete your comment on GitHub at any time, or email me to have it removed. Please don't post phone numbers, addresses or other sensitive personal data."
+        h: "4. Younger visitors",
+        p: "If you are under 13, please use this site with a parent or guardian, and follow the law where you live."
       },
       {
-        h: "5. Younger visitors",
-        p: "If you are under 13, please use this site with a parent or guardian. When using a GitHub account and the comment box, follow GitHub's minimum age rules and the law where you live."
+        h: "5. Your choices",
+        p: "You can clear this site's data from your browser at any time; it won't affect your ability to read anything here."
       },
       {
-        h: "6. Your choices",
-        p: "You can decline this policy and still read every page — consent is only needed if you want to comment. You can clear this site's data from your browser at any time, or ask me to delete a comment you left."
+        h: "6. Changes",
+        p: "Any revision is published on this page with a new date; no separate notice is sent. If a change is significant, it will be announced on the home page."
       },
       {
-        h: "7. Changes",
-        p: "Any revision is published on this page with a new date; no separate notice is sent. If a change is significant, it will be announced on the home page or in the guestbook."
-      },
-      {
-        h: "8. Contact",
+        h: "7. Contact",
         p: "Questions about privacy? Email 2727489585@qq.com or cn_site811@outlook.com."
       }
     ]
