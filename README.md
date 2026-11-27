@@ -62,7 +62,6 @@ Your site is live at https://chaimie2026.github.io/my-blog/
 ai部署GitHub/
 ├── index.html              首頁（社群入口 + 筆記列表）
 ├── about.html              關於頁（個人資料 + 聯絡方式）
-├── comments.html           留言板（Giscus，用 GitHub 帳號留言）
 ├── legal.html              法律資訊與免責聲明
 ├── privacy.html            隱私政策（不採集、不追蹤、不使用 Cookie）
 ├── 404.html                找不到頁面時的提示頁
@@ -72,8 +71,7 @@ ai部署GitHub/
 │   ├── css/style.css       全站樣式（預設深色主題）
 │   ├── js/main.js          語言切換、主題、搜尋、閱讀進度等
 │   ├── js/i18n.js          簡體中文與英文的文案
-│   ├── js/comments.js      Giscus 留言板設定（填兩組 ID 後啟用）
-│   ├── js/privacy.js       隱私政策正文（三種語言，網頁與彈窗共用）
+│   ├── js/privacy.js       隱私政策正文（三種語言）
 │   └── img/                標誌與圖示
 │       ├── logo.png        圓形標誌（頁首）
 │       ├── logo-180.png    大圖（手機主畫面圖示）
@@ -124,40 +122,3 @@ ai部署GitHub/
 **Q：Discord 邀請連結失效？**
 重新生成永久邀請連結，替換所有 `.html` 裡出現舊連結的地方。
 
----
-
-## 七、留言板（Giscus，用 GitHub 帳號留言）
-
-留言板是獨立頁面 `comments.html`（導覽列與頁尾都連得到），由 [Giscus](https://giscus.app) 提供：訪客用 GitHub 帳號登入後留言，留言實際存放在倉庫的 Discussions 裡。**不需要伺服器、不需要資料庫、不收集任何個人資料。**
-
-### 目前的設定（已完成）
-
-留言板已經接好，設定寫在 `assets/js/comments.js` 最上方：
-
-| 項目 | 目前的值 |
-| --- | --- |
-| `repo` | `Chaimie2026/my-blog` |
-| `repoId` | `R_kgDOV-jlQA` |
-| `category` | `Announcements` |
-| `categoryId` | `DIC_kwDOV-jlQM4DMIIG` |
-| `mapping` | `pathname`（每篇文章對應一個 Discussion） |
-
-倉庫已設為 **Public**、已開啟 **Discussions**、已安裝 **giscus app**，檔案上傳並發佈後留言板即可使用。
-
-> **重要**：留言板只在**已發佈的網站**（`https://chaimie2026.github.io/my-blog/`）上載入。
-> 直接雙擊本機 `index.html`（`file://`）時，瀏覽器會因為來源不符而擋掉 Giscus，頁面會顯示一行說明——這是正常的，不是壞掉。
-
-### 以後換倉庫或改分類時要改哪裡
-
-1. 到 <https://giscus.app/zh-TW>，Repository 填入新倉庫，取得新的 `repoId` 與 `categoryId`。
-2. 修改 `assets/js/comments.js` 最上方的 `repo`、`repoId`、`category`、`categoryId`。
-3. 重新上傳該檔案。
-4. 新倉庫同樣必須是 Public、開啟 Discussions、安裝 giscus app；缺少任一項留言板都不會載入。
-5. 若只是把倉庫改名（例如改成 `Chaimie2026.github.io` 當根網域），只要改 `repo` 與 `repoId` 即可；`mapping: "pathname"` 仍可沿用，但舊留言不會自動搬過去。
-
-### 說明
-
-- 兩組 ID 是**公開資訊**，寫在網頁裡是正常的，不需要保密（它只是指向你的倉庫與分類）。
-- 留言內容存在 Discussions，可在倉庫的 **Discussions** 分頁查看、刪除或封鎖使用者。
-- 深色／淺色主題會自動跟隨網站的明暗切換。
-- 留言框語言會跟隨網站語言（繁中 → `zh-TW`、簡中 → `zh-CN`、英文 → `en`）；**切換語言後建議重新整理**，留言框才會換語言。
