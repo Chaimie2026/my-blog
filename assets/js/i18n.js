@@ -25,6 +25,7 @@ window.SITE_I18N = {
     "footer.hosted": "由 GitHub Pages 托管 · 纯静态零依赖",
     "footer.made": "由 https://www.trae.cn/ AI 制作",
     "footer.source": "源代码（GitHub）",
+    "footer.ppt": "课程课件",
     "posts.back": "返回笔记列表",
     "posts.prev": "上一篇",
     "posts.next": "下一篇",
@@ -280,6 +281,15 @@ window.SITE_I18N = {
     "p4.tag2": "Minecraft",
     "p4.tag3": "启动器",
 
+    /* ---------- 课件页面 ---------- */
+    "meta.ppt.title": "课程课件：柴米 Chaimie 静态博客项目代码讲解 · 柴米 Chaimie",
+    "meta.ppt.desc": "柴米 Chaimie 静态博客项目代码讲解课件，共 24 页，涵盖目录结构、页面实现、样式、多语言与 GitHub Pages 部署，可在浏览器中直接翻页查看。",
+    "ppt.title": "课程课件：柴米 Chaimie 静态博客项目代码讲解",
+    "ppt.lead": "共 24 页，从目录结构、页面与样式实现，到多语言与 GitHub Pages 部署。用下方按钮、键盘方向键，或手机左右滑动即可翻页。",
+    "ppt.prev": "上一页",
+    "ppt.next": "下一页",
+    "ppt.hint": "提示：← → 方向键可翻页，点下方缩略图可跳到指定页。",
+
     /* ---------- 法律信息 ---------- */
     "legal.meta": "法律信息与免责声明 · 柴米 Chaimie",
     "legal.eyebrow": "Legal",
@@ -332,6 +342,7 @@ window.SITE_I18N = {
     "footer.hosted": "Hosted on GitHub Pages · Static, zero dependencies",
     "footer.made": "Made with AI by https://www.trae.cn/",
     "footer.source": "Source code (GitHub)",
+    "footer.ppt": "Course slides",
     "posts.back": "Back to notes",
     "posts.prev": "Previous",
     "posts.next": "Next",
@@ -586,6 +597,15 @@ window.SITE_I18N = {
     "p4.p7": "After that, you should see the Minecraft download entry in the launcher. I'll write a separate post about versions, mods and modpacks later.",
     "p4.tag2": "Minecraft",
     "p4.tag3": "Launcher",
+
+    /* ---------- Slide page ---------- */
+    "meta.ppt.title": "Course slides: Chaimie static blog code walkthrough · Chaimie",
+    "meta.ppt.desc": "A 24-slide walkthrough of the Chaimie static blog: directory structure, page and style implementation, i18n, and GitHub Pages deployment. Flip through it right in the browser.",
+    "ppt.title": "Course slides: Chaimie static blog code walkthrough",
+    "ppt.lead": "24 slides covering the directory structure, page and style implementation, i18n and GitHub Pages deployment. Use the buttons, arrow keys, or swipe on a phone to flip through.",
+    "ppt.prev": "Previous slide",
+    "ppt.next": "Next slide",
+    "ppt.hint": "Tip: press ← → to flip through slides, or tap a thumbnail to jump.",
 
     /* ---------- Legal ---------- */
     "legal.meta": "Legal information & disclaimer · Chaimie",

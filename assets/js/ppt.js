@@ -1,0 +1,123 @@
+(function () {
+  "use strict";
+
+  var TOTAL = 24;
+  var BASE = "assets/ppt/slide-";
+
+  var viewer = document.querySelector("[data-ppt-viewer]");
+  if (!viewer) return;
+
+  var img = viewer.querySelector("[data-ppt-image]");
+  var stage = viewer.querySelector("[data-ppt-stage]");
+  var prevBtn = viewer.querySelector("[data-ppt-prev]");
+  var nextBtn = viewer.querySelector("[data-ppt-next]");
+  var counter = viewer.querySelector("[data-ppt-counter]");
+  var thumbsBox = viewer.querySelector("[data-ppt-thumbs]");
+  var thumbs = [];
+  var current = 0;
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function srcFor(i) {
+    return BASE + pad(i + 1) + ".png";
+  }
+
+  function buildThumbs() {
+    for (var i = 0; i < TOTAL; i++) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ppt-thumb";
+      btn.setAttribute("aria-label", "Slide " + (i + 1));
+      var thumbImg = document.createElement("img");
+      thumbImg.src = srcFor(i);
+      thumbImg.alt = "";
+      thumbImg.loading = "lazy";
+      btn.appendChild(thumbImg);
+      btn.addEventListener("click", makeGo(i));
+      thumbsBox.appendChild(btn);
+    }
+  }
+
+  function makeGo(n) {
+    return function () {
+      go(n);
+    };
+  }
+
+  function go(n) {
+    var target = Math.max(0, Math.min(TOTAL - 1, n));
+    current = target;
+    img.src = srcFor(target);
+    img.alt = "Slide " + (target + 1);
+    counter.textContent = (target + 1) + " / " + TOTAL;
+    prevBtn.disabled = target === 0;
+    nextBtn.disabled = target === TOTAL - 1;
+
+    thumbs.forEach(function (btn, i) {
+      var active = i === target;
+      btn.classList.toggle("is-active", active);
+      if (active) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
+
+    if (thumbs[target] && thumbs[target].scrollIntoView) {
+      thumbs[target].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    }
+
+    [target - 1, target + 1].forEach(function (i) {
+      if (i >= 0 && i < TOTAL) {
+        var preload = new Image();
+        preload.src = srcFor(i);
+      }
+    });
+  }
+
+  buildThumbs();
+  thumbs = Array.prototype.slice.call(thumbsBox.children);
+
+  prevBtn.addEventListener("click", function () {
+    go(current - 1);
+  });
+  nextBtn.addEventListener("click", function () {
+    go(current + 1);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(current + 1);
+    }
+  });
+
+  var startX = null;
+  stage.addEventListener(
+    "touchstart",
+    function (e) {
+      startX = e.touches[0].clientX;
+    },
+    { passive: true }
+  );
+  stage.addEventListener(
+    "touchend",
+    function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) {
+        if (dx < 0) go(current + 1);
+        else go(current - 1);
+      }
+      startX = null;
+    },
+    { passive: true }
+  );
+
+  go(0);
+})();
