@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.p5.title">代碼審查：把 12 條問題逐條修掉 · 柴米 Chaimie</title>
+  <meta name="description" data-i18n-content="meta.p5.desc" content="一次程式碼審查提出的 12 條問題：多語言目錄、可訪問性、SEO 與資源載入，附上實際修改的程式碼片段。">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="代碼審查：把 12 條問題逐條修掉 · 柴米 Chaimie">
+  <link rel="icon" href="../assets/img/favicon-64.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+<meta property="og:description" content="一次程式碼審查提出的 12 條問題：多語言目錄、可訪問性、SEO 與資源載入，附上實際修改的程式碼片段。"><meta property="og:url" content="https://chaimie2026.github.io/my-blog/posts/code-review.html"><meta property="og:image" content="https://chaimie2026.github.io/my-blog/assets/img/code-review-cover.png"><meta property="og:site_name" content="柴米 · Chaimie"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><link rel="canonical" href="https://chaimie2026.github.io/my-blog/posts/code-review.html"><link rel="alternate" hreflang="zh-Hant" href="https://chaimie2026.github.io/my-blog/posts/code-review.html"><link rel="alternate" hreflang="zh-Hans" href="https://chaimie2026.github.io/my-blog/cn/posts/code-review.html"><link rel="alternate" hreflang="en" href="https://chaimie2026.github.io/my-blog/en/posts/code-review.html"><link rel="alternate" hreflang="x-default" href="https://chaimie2026.github.io/my-blog/posts/code-review.html"></head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+  <div class="reading-progress" data-reading-progress=""></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <a class="brand__mark" href="https://b23.tv/xc0oCOj" target="_blank" rel="noopener" aria-label="Bilibili">
+          <img src="../assets/img/logo.png" alt="柴米 Chaimie 標誌" width="32" height="32">
+        </a>
+        <a class="brand__text" href="../index.html">
+          <span>柴米</span>
+          <span class="brand__sub">CHAIMIE</span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="../index.html" data-i18n="nav.home">首頁</a>
+        <a href="../index.html#posts" data-i18n="nav.posts">文章</a>
+        <a href="../index.html#community" data-i18n="nav.community">社群</a>
+        <a href="../about.html" data-i18n="nav.about">關於</a>
+        <a class="nav-dev" href="../404.html" data-i18n="nav.dev">正在開發中</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="lang-switch" role="group" aria-label="語言 / Language"><a href="code-review.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁</a>
+          <a href="../cn/posts/code-review.html" lang="zh-Hans" hreflang="zh-Hans">简</a>
+          <a href="../en/posts/code-review.html" lang="en" hreflang="en">EN</a></div>
+        <button class="nav-toggle" type="button" data-nav-toggle="" aria-label="展開選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle="" aria-label="切換明暗主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="post-page">
+    <div class="container">
+      <article>
+        <header class="post-header">
+          <a class="back-link" href="../index.html#posts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+            <span data-i18n="posts.back">返回筆記列表</span>
+          </a>
+          <h1 data-i18n="p5.title">代碼審查：把 12 條問題逐條修掉</h1>
+          <div class="post-header__meta">
+            <span data-i18n="p5.date">2026 年 11 月 29 日</span>
+            <span class="dot"></span>
+            <span data-i18n="p5.read">6 分鐘閱讀</span>
+            <span class="dot"></span>
+            <span class="tag" data-i18n="p5.tag">代碼審查</span>
+          </div>
+        </header>
+
+        <figure class="post-cover">
+          <img src="../assets/img/code-review-cover.png" alt="代碼審查封面：終端機風格的程式碼與檢查清單" width="1600" height="900">
+        </figure>
+
+        <div class="prose">
+          <p data-i18n="p5.p1">
+            這次程式碼審查針對本站的多語言目錄、可訪問性、SEO 與資源載入，總共提出 12 條問題。
+            下面挑出四段有代表性的修正，附上實際程式碼，方便日後維護時對照。
+          </p>
+
+          <h2 data-i18n="p5.h2a">多語言目錄：用跳轉頁接住舊網址</h2>
+          <p data-i18n="p5.p2">
+            語言目錄先從 zh-hans / zh-hant 改成 cn / hk，最後收斂為「根目錄（繁中）+ cn + en」。
+            舊網址沒有直接刪掉，而是保留一個極簡跳轉頁：同時用 meta refresh 與 JavaScript 導向新位置，
+            並加上 noindex。
+          </p>
+          <pre><code class="language-html">&lt;script&gt;location.replace("../index.html" + location.search + location.hash);&lt;/script&gt;
+&lt;meta http-equiv="refresh" content="0; url=../index.html"&gt;</code></pre>
+          <p data-i18n="p5.p3">
+            這樣舊連結不會 404，搜尋引擎也不會把跳轉頁收錄成重複內容；查詢參數與錨點也會一起帶過去。
+          </p>
+
+          <h2 data-i18n="p5.h2b">篩選按鈕：讓狀態對輔助技術可見</h2>
+          <p data-i18n="p5.p4">
+            首頁標籤原本只切換 CSS class，螢幕閱讀器無法知道哪個按鈕被選中。
+            現在每次切換都會同步 aria-pressed，鍵盤與讀屏使用者都能得到一致狀態。
+          </p>
+          <pre><code class="language-javascript">tagChips.forEach((chip) =&gt; {
+  chip.setAttribute("aria-pressed", chip.classList.contains("is-active"));
+  chip.addEventListener("click", () =&gt; {
+    tagChips.forEach((c) =&gt; c.setAttribute("aria-pressed", "false"));
+    chip.setAttribute("aria-pressed", "true");
+  });
+});</code></pre>
+
+          <h2 data-i18n="p5.h2c">複製按鈕：鍵盤聚焦也要出現</h2>
+          <p data-i18n="p5.p5">
+            文章裡程式碼區塊的「複製」按鈕原本只在滑鼠移入時顯示，鍵盤使用者根本看不到。
+            補上 :focus-within 之後，只要用 Tab 把焦點移進程式碼區塊，按鈕就會現形。
+          </p>
+          <pre><code class="language-css">.prose pre:hover .copy-btn,
+.prose pre:focus-within .copy-btn,
+.prose pre .copy-btn:focus-visible {
+  opacity: 1;
+}</code></pre>
+
+          <h2 data-i18n="p5.h2d">404：不再用 pathname 猜站點根目錄</h2>
+          <p data-i18n="p5.p6">
+            先前的 404 會切分 location.pathname 推算 &lt;base&gt;，遇到自訂網域或子路徑就容易算錯。
+            現在改為固定專案路徑，只有本機預覽時才退回相對路徑，不再依賴字串切分。
+          </p>
+          <pre><code class="language-html">&lt;base href="/my-blog/"&gt;
+&lt;script&gt;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    document.write('&lt;base href="./"&gt;');
+  }
+&lt;/script&gt;</code></pre>
+
+          <h2 data-i18n="p5.h2e">其餘修正與結果</h2>
+          <p data-i18n="p5.p7">
+            同批還包含：首頁卡片封面改成本地圖片、og:title 與 og:description 跟隨語言、
+            補上 canonical 與 hreflang、新增 robots.txt 與 sitemap.xml，以及把隱私頁改成靜態內容。
+            完整變更都放在原始碼倉庫。
+          </p>
+          <p data-i18n="p5.p8">
+            12 條問題已全數關閉。之後新增頁面時，記得同步三套語言、導航連結與 sitemap，
+            避免又出現只在某一種語言才有效的內容。
+          </p>
+        </div>
+
+        <footer class="post-footer">
+          <a class="post-download" href="../assets/files/code-review-report-2026-11-29.pdf" download="code-review-report-2026-11-29.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>
+            <span>
+              <strong data-i18n="p5.pdf">下載完整審查報告（PDF）</strong>
+              <small data-i18n="p5.pdfMeta">2026 年 11 月 29 日 · 12 條問題 · PDF</small>
+            </span>
+          </a>
+          <div class="post-tags">
+            <span class="tag" data-i18n="p5.tag">代碼審查</span>
+            <span class="tag" data-i18n="p5.tag2">網站維護</span>
+          </div>
+          <nav class="post-nav" aria-label="文章導覽">
+            <a href="pcl-download-guide.html">
+              <span data-i18n="posts.prev">上一篇</span>
+              <strong data-i18n="card4.title">怎麼下載 PCL：Minecraft 啟動器安裝指南</strong>
+            </a>
+            <a class="next" href="welcome-to-chaimie.html">
+              <span data-i18n="posts.next">下一篇</span>
+              <strong data-i18n="card1.title">歡迎來到柴米的遊戲角落</strong>
+            </a>
+          </nav>
+        </footer>
+</article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">柴米 · Chaimie</div>
+          <p data-i18n="footer.desc">遊戲筆記與玩家社群。記錄連線日常、沙盒與劇情遊戲，歡迎一起玩。</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="../index.html" data-i18n="nav.home">首頁</a>
+          <a href="../index.html#posts" data-i18n="nav.posts">文章</a>
+          <a href="../about.html" data-i18n="footer.about">關於與聯絡</a>
+          <a href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">Discord</a>
+          <a href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">Steam</a>
+          <a href="https://github.com/Chaimie2026" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span data-i18n="footer.rights">© 2026 柴米（Chaimie） · 保留所有權利</span>
+        <span data-i18n="footer.hosted">由 GitHub Pages 託管 · 純靜態零依賴</span>
+        <span data-i18n="footer.made">由 https://www.trae.cn/ AI 製作</span>
+      </div>
+      <div class="site-footer__legal">
+        <a href="../legal.html" data-i18n="footer.legal">法律資訊與免責聲明</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../privacy.html" data-i18n="footer.privacy">隱私政策</a>
+      </div>
+      <div class="site-footer__source">
+        <a href="https://github.com/Chaimie2026/chaimie2026-11-28" target="_blank" rel="noopener" data-i18n="footer.source">原始碼（GitHub）</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../ppt.html" data-i18n="footer.ppt">課程簡報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+
+
+
+
+
+
+</body></html>
