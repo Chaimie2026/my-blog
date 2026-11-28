@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.ppt.title">課程簡報：柴米 Chaimie 靜態博客項目代碼講解 · 柴米 Chaimie</title>
+  <meta name="description" data-i18n-content="meta.ppt.desc" content="柴米 Chaimie 靜態博客項目代碼講解課件，共 24 頁，涵蓋目錄結構、頁面實作、樣式、多語言與 GitHub Pages 部署，可在瀏覽器中直接翻頁查看。" />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="assets/img/favicon-64.png" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <a class="brand__mark" href="https://b23.tv/xc0oCOj" target="_blank" rel="noopener" aria-label="Bilibili">
+          <img src="assets/img/logo.png" alt="柴米 Chaimie 標誌" width="32" height="32" />
+        </a>
+        <a class="brand__text" href="index.html">
+          <span>柴米</span>
+          <span class="brand__sub">CHAIMIE</span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="index.html" data-i18n="nav.home">首頁</a>
+        <a href="index.html#posts" data-i18n="nav.posts">文章</a>
+        <a href="index.html#community" data-i18n="nav.community">社群</a>
+        <a href="about.html" data-i18n="nav.about">關於</a>
+        <a class="nav-dev" href="404.html" data-i18n="nav.dev">正在開發中</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="lang-switch" role="group" aria-label="語言 / Language">
+          <button type="button" data-lang-btn="zh-Hant" aria-pressed="true">繁</button>
+          <button type="button" data-lang-btn="zh-Hans" aria-pressed="false">简</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="展開選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換明暗主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="ppt-page">
+    <div class="container">
+      <header class="ppt-head">
+        <p class="ppt-eyebrow">PRESENTATION</p>
+        <h1 data-i18n="ppt.title">課程簡報：柴米 Chaimie 靜態博客項目代碼講解</h1>
+        <p class="ppt-lead" data-i18n="ppt.lead">
+          共 24 頁，從目錄結構、頁面與樣式實作，到多語言與 GitHub Pages 部署。
+          用下方按鈕、鍵盤方向鍵，或手機左右滑動即可翻頁。
+        </p>
+      </header>
+
+      <section class="ppt-viewer" data-ppt-viewer aria-label="簡報檢視器">
+        <div class="ppt-stage" data-ppt-stage>
+          <img data-ppt-image src="assets/ppt/slide-01.png" alt="柴米 Chaimie 靜態博客項目代碼講解簡報" width="1920" height="1080" />
+        </div>
+        <div class="ppt-controls">
+          <button class="ppt-btn" type="button" data-ppt-prev data-i18n="ppt.prev">上一頁</button>
+          <span class="ppt-counter" data-ppt-counter aria-live="polite">1 / 24</span>
+          <button class="ppt-btn" type="button" data-ppt-next data-i18n="ppt.next">下一頁</button>
+        </div>
+        <p class="ppt-hint" data-i18n="ppt.hint">提示：← → 方向鍵可翻頁，點下方縮圖可跳到指定頁。</p>
+        <div class="ppt-thumbs" data-ppt-thumbs aria-label="投影片縮圖"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">柴米 · Chaimie</div>
+          <p data-i18n="footer.desc">遊戲筆記與玩家社群。記錄連線日常、沙盒與劇情遊戲，歡迎一起玩。</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="index.html" data-i18n="nav.home">首頁</a>
+          <a href="index.html#posts" data-i18n="nav.posts">文章</a>
+          <a href="about.html" data-i18n="footer.about">關於與聯絡</a>
+          <a href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">Discord</a>
+          <a href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">Steam</a>
+          <a href="https://github.com/Chaimie2026" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span data-i18n="footer.rights">© 2026 柴米（Chaimie） · 保留所有權利</span>
+        <span data-i18n="footer.hosted">由 GitHub Pages 託管 · 純靜態零依賴</span>
+        <span data-i18n="footer.made">由 https://www.trae.cn/ AI 製作</span>
+      </div>
+      <div class="site-footer__legal">
+        <a href="legal.html" data-i18n="footer.legal">法律資訊與免責聲明</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="privacy.html" data-i18n="footer.privacy">隱私政策</a>
+      </div>
+      <div class="site-footer__source">
+        <a href="https://github.com/Chaimie2026/chaimie2026-11-28" target="_blank" rel="noopener" data-i18n="footer.source">原始碼（GitHub）</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="ppt.html" aria-current="page" data-i18n="footer.ppt">課程簡報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ppt.js"></script>
+</body>
+</html>
