@@ -290,6 +290,19 @@ button {
   color: var(--muted);
   opacity: 0.55;
 }
+.site-footer__source {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  line-height: 1.9;
+}
+.site-footer__source a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-footer__source a:hover {
+  color: var(--accent);
+}
 
 /* ---------- 导航悬停预览（指向首页对应区块） ---------- */
 .site-nav .nav-item {
@@ -1649,6 +1662,36 @@ button {
   gap: 10px;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* 平板：版权行列改为左对齐换行，避免三列被拉开 */
+@media (max-width: 900px) {
+  .site-footer__bottom {
+    justify-content: flex-start;
+    gap: 8px 22px;
+  }
+}
+
+/* 手机：页脚整体竖向排列，版权信息逐行显示 */
+@media (max-width: 720px) {
+  .site-footer {
+    padding: 42px 0 34px;
+  }
+  .site-footer__inner {
+    flex-direction: column;
+    gap: 26px;
+  }
+  .site-footer__links {
+    gap: 12px 18px;
+  }
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .site-footer__legal {
+    line-height: 1.9;
+  }
 }
 
 /* ---------- 入场动画 ---------- */
