@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chaimie2026.github.io/my-blog/sitemap.xml

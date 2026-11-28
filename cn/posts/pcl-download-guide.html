@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.p4.title">怎么下载 PCL：Minecraft 启动器安装指南 · 柴米 Chaimie</title>
+  <meta name="description" data-i18n-content="meta.p4.desc" content="最新版 PCL 关闭了 Minecraft 下载功能？这篇说明为什么要退到早一两个版本，并带你从 GitHub 发布页下载 2.13.1.0、找到 Source code.zip，以及为什么下载后不要点更新。">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="怎么下载 PCL：Minecraft 启动器安装指南 · 柴米 Chaimie">
+  <link rel="icon" href="../../assets/img/favicon-64.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="canonical" href="https://chaimie2026.github.io/my-blog/cn/posts/pcl-download-guide.html"><link rel="alternate" hreflang="zh-Hant" href="https://chaimie2026.github.io/my-blog/posts/pcl-download-guide.html"><link rel="alternate" hreflang="zh-Hans" href="https://chaimie2026.github.io/my-blog/cn/posts/pcl-download-guide.html"><link rel="alternate" hreflang="en" href="https://chaimie2026.github.io/my-blog/en/posts/pcl-download-guide.html"><link rel="alternate" hreflang="x-default" href="https://chaimie2026.github.io/my-blog/posts/pcl-download-guide.html"><meta property="og:description" content="最新版 PCL 关闭了 Minecraft 下载功能？这篇说明为什么要退到早一两个版本，并带你从 GitHub 发布页下载 2.13.1.0、找到 Source code.zip，以及为什么下载后不要点更新。"><meta property="og:url" content="https://chaimie2026.github.io/my-blog/cn/posts/pcl-download-guide.html"><meta property="og:image" content="https://chaimie2026.github.io/my-blog/assets/img/og-cover.jpg"><meta property="og:site_name" content="柴米 · Chaimie"></head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+  <div class="reading-progress" data-reading-progress=""></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <a class="brand__mark" href="https://b23.tv/xc0oCOj" target="_blank" rel="noopener" aria-label="Bilibili">
+          <img src="../../assets/img/logo.png" alt="柴米 Chaimie 標誌" width="32" height="32">
+        </a>
+        <a class="brand__text" href="../../index.html">
+          <span>柴米</span>
+          <span class="brand__sub">CHAIMIE</span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="../../index.html" data-i18n="nav.home">首页</a>
+        <a href="../../index.html#posts" data-i18n="nav.posts">文章</a>
+        <a href="../../index.html#community" data-i18n="nav.community">社区</a>
+        <a href="../../about.html" data-i18n="nav.about">关于</a>
+        <a class="nav-dev" href="../../404.html" data-i18n="nav.dev">正在开发中</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="lang-switch" role="group" aria-label="語言 / Language"><a href="../../posts/pcl-download-guide.html" lang="zh-Hant" hreflang="zh-Hant">繁</a>
+          <a href="pcl-download-guide.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简</a>
+          <a href="../../en/posts/pcl-download-guide.html" lang="en" hreflang="en">EN</a></div>
+        <button class="nav-toggle" type="button" data-nav-toggle="" aria-label="展開選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle="" aria-label="切換明暗主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="post-page">
+    <div class="container">
+      <article>
+        <header class="post-header">
+          <a class="back-link" href="../../index.html#posts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+            <span data-i18n="posts.back">返回笔记列表</span>
+          </a>
+          <h1 data-i18n="p4.title">怎么下载 PCL：Minecraft 启动器安装指南</h1>
+          <div class="post-header__meta">
+            <span data-i18n="p4.date">2026 年 11 月 28 日</span>
+            <span class="dot"></span>
+            <span data-i18n="p4.read">4 分钟阅读</span>
+            <span class="dot"></span>
+            <span class="tag" data-i18n="p4.tag">攻略</span>
+          </div>
+        </header>
+
+        <figure class="post-cover">
+          <img src="../../assets/img/pcl-cover.png" alt="PCL 官方標誌">
+        </figure>
+
+        <div class="prose">
+          <p data-i18n="p4.p1">PCL（Plain Craft Launcher）是不少玩家会用的 Minecraft 启动器。不过最近有个情况要先说清楚：最新版 PCL 因为不明原因关闭了 Minecraft 的下载功能。也就是说，直接用最新版的话，可能找不到、也无法在启动器里下载 Minecraft 本体。这篇就从这个情况出发，带你下载仍然保留下载功能的旧版本，并第一次顺利打开。</p>
+
+          <h2 data-i18n="p4.h2a">为什么不能用最新版</h2>
+          <p data-i18n="p4.p2">目前最新版 PCL 在启动器内关闭了 Minecraft 的下载入口，具体原因目前不清楚，社区里也没有确定的说法。实际表现是：界面里找不到下载或安装 Minecraft 的选项，原本能一键安装的版本列表也不再可用。对已经装好游戏的人来说，最新版开游戏或许没问题；但如果你要「从零开始下载 Minecraft」，最新版就卡住了。</p>
+          <div class="callout">
+            <span class="callout__label" data-i18n="p4.noteLabel">先说清楚</span>
+            <p data-i18n="p4.note">本篇只说明下载与开启流程，不涉及账号购买、盗版或破解。Minecraft 游戏本体仍需通过官方渠道取得，请依官方规范使用。</p>
+          </div>
+
+          <h2 data-i18n="p4.h2b">所以要退到早一两个版本</h2>
+          <p data-i18n-html="p4.p3">解法不复杂：改用最新版之前的一到两个小版本。这些版本的下载功能还在，启动器本身也已经稳定，差别只是没有最新版后来加入的调整。本文固定使用 <strong>2.13.1.0</strong>，就是为了避免你到处翻找，最后又下到一个同样没有下载功能的版本。先照着这篇把游戏装好，之后要不要换版本再说。</p>
+
+          <h2 data-i18n="p4.h2c">下载步骤</h2>
+          <ol>
+            <li data-i18n-html="p4.s1">打开浏览器，在地址栏输入 <a href="https://github.com/Meloong-Git/PCL/releases/tag/2.13.1.0" target="_blank" rel="noopener">https://github.com/Meloong-Git/PCL/releases/tag/2.13.1.0</a>，按 Enter 进入 2.13.1.0 的发布页面。</li>
+            <li data-i18n-html="p4.s2">进入页面后往下滑，找到 <code>Source code.zip</code>，点击把它下载下来。</li>
+            <li data-i18n="p4.s3">下载完成后，先不要点任何「更新」按钮，直接进行下一步。</li>
+          </ol>
+
+          <div class="callout">
+            <span class="callout__label" data-i18n="p4.warnLabel">重点提醒</span>
+            <p data-i18n="p4.warn">下载后不要点更新。这个版本能用的前提就是「停在旧版」；一旦更新到最新版，Minecraft 的下载功能又会消失，等于白忙一场。</p>
+          </div>
+
+          <h2 data-i18n="p4.h2d">第一次打开</h2>
+          <p data-i18n-html="p4.p4">把下载好的压缩包解压到一个固定文件夹（例如 <code>D:\Games\PCL</code>），不要留在下载文件夹或桌面，以免日后清理时误删。文件夹名称建议保留版本号，之后要换版本时也比较好分辨。</p>
+          <ol>
+            <li data-i18n="p4.o1">双击解压后文件夹里的启动程序。</li>
+            <li data-i18n="p4.o2">如果 Windows 跳出「已保护你的电脑」，点「更多信息」→「仍要运行」。</li>
+            <li data-i18n="p4.o3">第一次打开若提示缺少 Java 或运行环境，按画面默认选项安装即可。</li>
+            <li data-i18n="p4.o4">进到主画面后，先在设置里调整内存大小，再建立或选择一个 Minecraft 版本；这时应该就能看到下载与安装的入口。</li>
+          </ol>
+
+          <h2 data-i18n="p4.h2e">为什么下载后不要点更新</h2>
+          <p data-i18n="p4.p5">原因和前面是同一个：更新会把 2.13.1.0 换成最新版，而最新版关闭了 Minecraft 的下载功能。你可能只是随手点了一下更新，回来就发现下载入口不见了，还得重新下载旧版、重新解压。另一个实际的理由是：先确认这个版本能正常下载、能进游戏，之后遇到问题才容易判断是哪一步造成的；一开始就更新，变量太多，反而难排查。如果程序每次启动都跳更新提示，选「稍后」或直接关掉即可。</p>
+
+          <h2 data-i18n="p4.h2f">常见问题</h2>
+          <h3 data-i18n="p4.q1">最新版完全不能用吗？</h3>
+          <p data-i18n="p4.a1">如果你只是要启动已经安装好的游戏，最新版通常还是能开；但本文要解决的是「在启动器里下载 Minecraft」，这件事目前得靠旧版完成。</p>
+          <h3 data-i18n="p4.q2">更新提示一直跳，怎么办？</h3>
+          <p data-i18n="p4.a2">选「稍后」或关掉提示就好，不要按「立即更新」。等之后官方修好下载功能，再更新也不迟。</p>
+          <h3 data-i18n="p4.q3">用旧版会不会有问题？</h3>
+          <p data-i18n="p4.a3">本文使用的是官方 GitHub 发布页上的版本，文件来源单纯；旧版少了最新版的调整，但下载与启动的核心功能仍在。若之后新版恢复下载功能，再换回新版即可。</p>
+
+          <h2 data-i18n="p4.h2g">官方链接</h2>
+          <p data-i18n-html="p4.p6">2.13.1.0 发布页面：<a href="https://github.com/Meloong-Git/PCL/releases/tag/2.13.1.0" target="_blank" rel="noopener">https://github.com/Meloong-Git/PCL/releases/tag/2.13.1.0</a></p>
+          <p data-i18n="p4.p7">照着做完，应该就能在启动器里看到 Minecraft 的下载入口了。版本、模组与整合包的设置，之后有机会再单独写一篇。</p>
+        </div>
+
+        <footer class="post-footer">
+          <div class="post-tags">
+            <span class="tag" data-i18n="p4.tag">攻略</span>
+            <span class="tag" data-i18n="p4.tag2">Minecraft</span>
+            <span class="tag" data-i18n="p4.tag3">启动器</span>
+          </div>
+          <nav class="post-nav" aria-label="文章導覽">
+            <a href="indie-games-2026.html">
+              <span data-i18n="posts.prev">上一篇</span>
+              <strong data-i18n="card3.title">沙盒、点击与剧情：我平时在玩的三类游戏</strong>
+            </a>
+            <a class="next" href="welcome-to-chaimie.html">
+              <span data-i18n="posts.next">下一篇</span>
+              <strong data-i18n="card1.title">欢迎来到柴米的游戏角落</strong>
+            </a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">柴米 · Chaimie</div>
+          <p data-i18n="footer.desc">游戏笔记与玩家社区。记录联机日常、沙盒与剧情游戏，欢迎一起玩。</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="../../index.html" data-i18n="nav.home">首页</a>
+          <a href="../../index.html#posts" data-i18n="nav.posts">文章</a>
+          <a href="../../about.html" data-i18n="footer.about">关于与联系</a>
+          <a href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">Discord</a>
+          <a href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">Steam</a>
+          <a href="https://github.com/Chaimie2026" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span data-i18n="footer.rights">© 2026 柴米（Chaimie） · 保留所有权利</span>
+        <span data-i18n="footer.hosted">由 GitHub Pages 托管 · 纯静态零依赖</span>
+        <span data-i18n="footer.made">由 https://www.trae.cn/ AI 制作</span>
+      </div>
+      <div class="site-footer__legal">
+        <a href="../../legal.html" data-i18n="footer.legal">法律信息与免责声明</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../../privacy.html" data-i18n="footer.privacy">隐私政策</a>
+      </div>
+      <div class="site-footer__source">
+        <a href="https://github.com/Chaimie2026/chaimie2026-11-28" target="_blank" rel="noopener" data-i18n="footer.source">源代码（GitHub）</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../../ppt.html" data-i18n="footer.ppt">课程课件</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/main.js"></script>
+
+
+
+</body></html>
