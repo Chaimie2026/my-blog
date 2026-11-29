@@ -1,23 +1,19 @@
 柴米啟動器需要 Java 17 或更新版本
 Chaimie Launcher requires Java 17 or newer
 
-這個安裝程式「不內建」Java 執行環境。若你的電腦尚未安裝 Java 17+，請先自行安裝，再啟動柴米啟動器。
+這個安裝程式「不內建」Java 執行環境，你不需要先自行安裝 Java。
 
-This installer does NOT bundle a Java runtime. If Java 17+ is not installed yet, please install it first, then start Chaimie Launcher.
+This installer does NOT bundle a Java runtime, and you do not need to install Java yourself first.
 
 安裝完成後，啟動器會自動偵測 Java：
 - 找不到 Java，或版本低於 17 時，會先顯示《隱私政策》；
-- 只有在你勾選同意後，才會用瀏覽器打開官方下載頁面（java.com 或 Eclipse Temurin 17）；
-- 啟動器不會自動下載或安裝 Java。
+- 只有在你勾選同意後，才會自動從 GitHub 下載精簡的 Eclipse Temurin 17 執行環境，解壓縮到啟動器自己的 runtime 資料夾並直接使用；
+- 在你同意前不會下載任何東西，也不會安裝系統層級的 Java。
 
 After installation the launcher detects Java automatically:
 - If Java is missing or older than 17, it shows the Privacy Policy first;
-- Only after you agree will it open an official download page (java.com or Eclipse Temurin 17) in your browser;
-- It never downloads or installs Java automatically.
-
-Java 17 官方下載 / Official downloads:
-https://www.java.com/download/
-https://adoptium.net/temurin/releases/?version=17
+- Only after you agree does it download a trimmed Eclipse Temurin 17 runtime from GitHub, unpack it into the launcher's own runtime folder, and use it;
+- Nothing is downloaded before your consent, and no system-wide Java installation is performed.
 
 隱私政策 / Privacy Policy:
 https://chaimie2026.github.io/my-blog/privacy.html

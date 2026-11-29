@@ -231,7 +231,7 @@ public final class I18n {
         put("about.taste.p2", "Minecraft 和 GMOD 是玩得最久的兩款——一個用來蓋東西，一個用來和朋友亂搞。");
         put("about.app.title", "關於這個啟動器");
         put("about.app.body", "這是一個 PCL 風格的桌面啟動器：網站的內容已經打包進安裝包，啟動後不需要網路也能閱讀筆記。介面使用 Java 17 + Swing，安裝包不內建 Java 執行環境。");
-        put("about.app.java", "需要 Java 17 或更新版本。啟動器會自動偵測；找不到時會先顯示隱私政策，同意後再引導到官方下載頁面。");
+        put("about.app.java", "需要 Java 17 或更新版本。啟動器會自動偵測；找不到時會先顯示隱私政策，同意後自動從 GitHub 下載精簡執行環境並解壓使用。");
         put("about.app.offline", "兩篇筆記與隱私政策隨安裝包提供，離線可讀。");
         put("about.tech", "技術");
         put("about.version", "版本");
@@ -342,7 +342,7 @@ public final class I18n {
         put("about.taste.p2", "Minecraft 和 GMOD 是玩得最久的两款——一个用来盖东西，一个用来和朋友乱搞。");
         put("about.app.title", "关于这个启动器");
         put("about.app.body", "这是一个 PCL 风格的桌面启动器：网站的内容已经打包进安装包，启动后不需要网络也能阅读笔记。界面使用 Java 17 + Swing，安装包不内置 Java 运行环境。");
-        put("about.app.java", "需要 Java 17 或更新版本。启动器会自动检测；找不到时会先显示隐私政策，同意后再引导到官方下载页面。");
+        put("about.app.java", "需要 Java 17 或更新版本。启动器会自动检测；找不到时会先显示隐私政策，同意后自动从 GitHub 下载精简运行环境并解压使用。");
         put("about.app.offline", "两篇笔记与隐私政策随安装包提供，离线可读。");
         put("about.tech", "技术");
         put("about.version", "版本");
@@ -453,7 +453,7 @@ public final class I18n {
         put("about.taste.p2", "Minecraft and GMod are the two I've played longest — one for building things, one for messing around with friends.");
         put("about.app.title", "About this launcher");
         put("about.app.body", "A PCL-style desktop launcher: the site content ships inside the installer, so notes stay readable offline. Built with Java 17 and Swing. The installer does not bundle a Java runtime.");
-        put("about.app.java", "Java 17 or newer is required. The launcher detects it automatically; if it is missing, the privacy policy is shown first, and after you agree it points you to the official download page.");
+        put("about.app.java", "Java 17 or newer is required. The launcher detects it automatically; if it is missing, the privacy policy is shown first, and after you agree it downloads a trimmed runtime from GitHub and uses it.");
         put("about.app.offline", "Both notes and the privacy policy are included and readable offline.");
         put("about.tech", "Tech");
         put("about.version", "Version");

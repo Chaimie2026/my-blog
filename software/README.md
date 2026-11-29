@@ -10,12 +10,14 @@ Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連�
 - 兩篇筆記與隱私政策隨包提供，離線可讀
 - 原始碼 ZIP 直接從 GitHub 下載
 - 首次啟動必須閱讀並同意《隱私政策》
-- 安裝程式不內建 Java；由 `ChaimieLauncher.exe` 偵測 Java 17+，找不到時先顯示隱私政策，同意後才引導到官方下載頁面
+- 安裝程式不內建 Java；由 `ChaimieLauncher.exe` 偵測 Java 17+，找不到時先顯示隱私政策，同意後自動從 GitHub 下載精簡 Java 17 執行環境（jlink 裁剪），解壓到啟動器自己的 `runtime` 目錄直接使用
 - 檢查更新只讀取 GitHub 版本清單，有新版本時打開下載頁面
 
 ## 版本单一来源
 
 版本号只写在 `VERSION` 文件里。`build.ps1` 会把它写进 jar 的 `version.txt`、生成 `LauncherVersion.cs`、并通过 `/DMyAppVersion` 传给安装脚本；`release.ps1` 再用它生成下载文件名、`version.properties` 和 `assets/js/release-info.js`。
+
+安装包、源码包、`version.properties` 和裁剪后的 Java 运行时统一发布到下载仓库 `Chaimie2026/chaimie-downloads`；网站和启动器都从那里取文件。
 
 发版时只需改 `VERSION`，然后运行：
 
@@ -31,8 +33,11 @@ Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連�
 # 只建 jar 与启动器
 .\build.ps1
 
-# 建置 + 打包下载文件（安装程式、源码 ZIP、version.properties）
+# 建置 + 打包下载文件（安装程式、源码 ZIP、version.properties、Java runtime）
 .\release.ps1
+
+# 只重建裁剪后的 Java 运行时（产物在 build\downloads\runtime）
+.\make-runtime.ps1 -Force
 ```
 
 产物：
@@ -62,24 +67,26 @@ software/
 │   ├── Privacy.java             首次啟動的隱私同意
 │   └── Updater.java             GitHub 版本檢查
 ├── src/resources/content/       打包的筆記與隱私政策
-├── launcher/ChaimieLauncher.cs  偵測 Java 的 Windows 啟動器
+├── launcher/ChaimieLauncher.cs  偵測並自動準備 Java 的 Windows 啟動器
 ├── installer/                   Inno Setup 腳本與 Java 說明
 ├── make-icon.ps1                產生 PNG / ICO 圖示
-└── build.ps1
+├── make-runtime.ps1             jlink 裁剪 Java 17 執行環境
+├── build.ps1
+└── release.ps1
 ```
 
 ## 版本清單
 
 ```
-https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/version.properties
+https://raw.githubusercontent.com/Chaimie2026/chaimie-downloads/main/version.properties
 ```
 
 ```properties
 version=<VERSION>
-url=https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/ChaimieDesktop-Setup-<VERSION>.exe
+url=https://raw.githubusercontent.com/Chaimie2026/chaimie-downloads/main/ChaimieDesktop-Setup-<VERSION>.exe
 notes=更新說明
 ```
 
 ## 隱私
 
-不收集、不上傳、不出售個人資料；沒有帳號、遙測和廣告。本地只保存隱私同意狀態、介面語言，以及避免重複啟動的空鎖定檔，位於 `~/.chaimie-desktop`，刪除該資料夾即可清除。安裝程式不內建 Java 執行環境。
+不收集、不上傳、不出售個人資料；沒有帳號、遙測和廣告。本地只保存隱私同意狀態、介面語言，以及避免重複啟動的空鎖定檔，位於 `~/.chaimie-desktop`，刪除該資料夾即可清除。安裝程式不內建 Java；缺少 Java 17+ 時，啟動器只會在同意隱私政策後連線 GitHub 下載精簡執行環境，並解壓到自己的 `runtime` 目錄。

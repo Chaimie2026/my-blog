@@ -10,10 +10,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Properties;
 
-/** Reads the small version manifest on GitHub; downloading is left to the browser. */
+/** Reads the small version manifest from the downloads repository on GitHub. */
 public final class Updater {
     public static final String MANIFEST_URL =
-            "https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/version.properties";
+            "https://raw.githubusercontent.com/Chaimie2026/chaimie-downloads/main/version.properties";
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)

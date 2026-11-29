@@ -88,6 +88,7 @@ namespace ChaimieLauncher
         "/win32icon:$(Join-Path $build 'icon.ico')" `
         "/out:$(Join-Path $package 'ChaimieLauncher.exe')" `
         /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+        /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
         (Join-Path $root 'launcher\ChaimieLauncher.cs') `
         (Join-Path $build 'LauncherVersion.cs')
     if ($LASTEXITCODE -ne 0) { throw 'launcher compile failed' }

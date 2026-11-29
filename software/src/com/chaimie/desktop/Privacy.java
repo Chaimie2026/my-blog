@@ -13,7 +13,7 @@ import java.util.Properties;
 
 /** First-run consent for the bundled privacy policy. */
 public final class Privacy {
-    public static final String VERSION = "2.0";
+    public static final String VERSION = "2.1";
 
     private static final Path DIR = Path.of(System.getProperty("user.home"), ".chaimie-desktop");
     private static final Path CONSENT_FILE = DIR.resolve("consent.properties");

@@ -1,10 +1,10 @@
 柴米啟動器 Chaimie Launcher 2.0.0
 
-需要 Java 17 或更新版本；安裝包不內建 Java 執行環境。
+需要 Java 17 或更新版本；安裝包不內建 Java，缺少時啟動器會在同意隱私政策後自動下載精簡執行環境。
 
 Windows（安裝程式的安裝目錄）:
   雙擊 ChaimieLauncher.exe
-  （若未安裝 Java 17+，啟動器會先顯示隱私政策，同意後引導到官方下載頁面）
+  （若未安裝 Java 17+，啟動器會先顯示隱私政策，同意後自動下載並解壓精簡執行環境）
 
 直接執行 jar:
   javaw -jar ChaimieDesktop.jar

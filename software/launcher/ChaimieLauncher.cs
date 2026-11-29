@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.IO.Compression;
+using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -13,9 +16,10 @@ namespace ChaimieLauncher
 {
     internal static class Program
     {
-        private const string PrivacyVersion = "2.0";
-        private const string JavaDownload = "https://www.java.com/download/";
+        private const string PrivacyVersion = "2.1";
         private const string TemurinDownload = "https://adoptium.net/temurin/releases/?version=17";
+        private const string RuntimeUrl =
+            "https://raw.githubusercontent.com/Chaimie2026/chaimie-downloads/main/runtime/chaimie-jre17-win-x64.zip";
         private const string PrivacyUrl = "https://chaimie2026.github.io/my-blog/privacy.html";
 
         [STAThread]
@@ -23,6 +27,7 @@ namespace ChaimieLauncher
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string jar = Path.Combine(baseDir, "ChaimieDesktop.jar");
@@ -47,8 +52,19 @@ namespace ChaimieLauncher
             JavaInfo java = FindJava();
             if (java == null || java.Major < 17)
             {
-                GuideToJava(java);
-                return;
+                if (!EnsureJava())
+                {
+                    return;
+                }
+                java = FindJava();
+                if (java == null || java.Major < 17)
+                {
+                    ShowMessage(
+                        "Java 17 运行时仍未就绪，无法启动柴米启动器。\n\n" +
+                        "The Java 17 runtime is still not available, so Chaimie Launcher cannot start.",
+                        "Chaimie Launcher", MessageBoxIcon.Error);
+                    return;
+                }
             }
 
             try
@@ -67,7 +83,7 @@ namespace ChaimieLauncher
             }
         }
 
-        private static void GuideToJava(JavaInfo found)
+        private static bool EnsureJava()
         {
             if (!IsPrivacyAccepted())
             {
@@ -75,52 +91,47 @@ namespace ChaimieLauncher
                 {
                     if (dialog.ShowDialog() != DialogResult.OK)
                     {
-                        return;
+                        return false;
                     }
                 }
                 SaveConsent();
             }
 
-            bool simplified = IsSimplifiedChinese();
-            bool chinese = IsChinese();
-            string title = chinese ? (simplified ? "需要 Java 17+" : "需要 Java 17+") : "Java 17+ required";
+            using (JavaDownloadDialog dialog = new JavaDownloadDialog(LocalRuntimeHome()))
+            {
+                DialogResult result = dialog.ShowDialog();
+                if (result == DialogResult.OK)
+                {
+                    return true;
+                }
 
-            string detail;
-            if (found == null)
-            {
-                detail = chinese
-                    ? "没有检测到可用的 Java 运行环境。"
-                    : "No usable Java runtime was found.";
+                if (result == DialogResult.Abort)
+                {
+                    bool chinese = IsChinese();
+                    bool simplified = IsSimplifiedChinese();
+                    string message = chinese
+                        ? (simplified
+                            ? "Java 17 运行时下载失败。\n\n" + (dialog.ErrorMessage ?? "") +
+                              "\n\n点击「是」打开 Eclipse Temurin 17 下载页面手动安装；点击「否」退出。"
+                            : "Java 17 執行環境下載失敗。\n\n" + (dialog.ErrorMessage ?? "") +
+                              "\n\n點擊「是」開啟 Eclipse Temurin 17 下載頁面手動安裝；點擊「否」結束。")
+                        : "Could not download the Java 17 runtime.\n\n" + (dialog.ErrorMessage ?? "") +
+                          "\n\nClick Yes to open the Eclipse Temurin 17 download page and install it manually, or No to exit.";
+                    string title = chinese
+                        ? (simplified ? "Java 下载失败" : "Java 下載失敗")
+                        : "Java download failed";
+                    if (MessageBox.Show(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                    {
+                        OpenUrl(TemurinDownload);
+                    }
+                }
+                return false;
             }
-            else
-            {
-                detail = chinese
-                    ? "检测到 Java " + found.VersionText + "，但启动器需要 Java 17 或更新版本。"
-                    : "Java " + found.VersionText + " was found, but Java 17 or newer is required.";
-            }
+        }
 
-            string message = chinese
-                ? detail + "\n\n安装包不内置 Java 执行环境。请先安装 Java 17+，再重新打开柴米启动器。\n\n" +
-                  "点击「是」打开 Java 官方下载页面（java.com）。\n" +
-                  "点击「否」打开 Eclipse Temurin 17（免费 OpenJDK）。\n" +
-                  "点击「取消」退出。\n\n" +
-                  "启动器只会打开下载页面，不会自动下载或安装任何软件。"
-                : detail + "\n\nThe installer does not bundle a Java runtime. Install Java 17+ and open Chaimie Launcher again.\n\n" +
-                  "Yes: open the official Java download page (java.com).\n" +
-                  "No: open Eclipse Temurin 17 (free OpenJDK).\n" +
-                  "Cancel: exit.\n\n" +
-                  "The launcher only opens a download page; it never downloads or installs anything automatically.";
-
-            DialogResult result = MessageBox.Show(message, title, MessageBoxButtons.YesNoCancel,
-                MessageBoxIcon.Information);
-            if (result == DialogResult.Yes)
-            {
-                OpenUrl(JavaDownload);
-            }
-            else if (result == DialogResult.No)
-            {
-                OpenUrl(TemurinDownload);
-            }
+        private static string LocalRuntimeHome()
+        {
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime", "jre-17");
         }
 
         private static bool IsLauncherRunning()
@@ -192,6 +203,19 @@ namespace ChaimieLauncher
         private static JavaInfo FindJava()
         {
             List<string> candidates = new List<string>();
+
+            string localHome = LocalRuntimeHome();
+            string localJavaw = Path.Combine(localHome, "bin", "javaw.exe");
+            if (File.Exists(localJavaw))
+            {
+                int localMajor;
+                string localVersion;
+                if (TryReadRelease(localJavaw, out localMajor, out localVersion) && localMajor >= 17)
+                {
+                    return new JavaInfo(localJavaw, Path.Combine(localHome, "bin", "java.exe"),
+                        localMajor, localVersion);
+                }
+            }
 
             string javaHome = Environment.GetEnvironmentVariable("JAVA_HOME");
             if (!string.IsNullOrEmpty(javaHome))
@@ -510,6 +534,317 @@ namespace ChaimieLauncher
             }
         }
 
+        private sealed class JavaDownloadDialog : Form
+        {
+            private readonly string targetHome;
+            private readonly bool chinese;
+            private readonly bool simplified;
+            private readonly ProgressBar bar;
+            private readonly Label status;
+            private readonly Label detail;
+            private readonly Button cancelButton;
+            private WebClient client;
+            private string zipPath;
+            private volatile bool cancelled;
+            private bool extracting;
+
+            public string ErrorMessage { get; private set; }
+
+            public JavaDownloadDialog(string targetHome)
+            {
+                this.targetHome = targetHome;
+                chinese = IsChinese();
+                simplified = IsSimplifiedChinese();
+                bool trad = chinese && !simplified;
+
+                Text = chinese
+                    ? (trad ? "下載 Java 17 執行環境" : "下载 Java 17 运行环境")
+                    : "Downloading Java 17 runtime";
+                StartPosition = FormStartPosition.CenterScreen;
+                FormBorderStyle = FormBorderStyle.FixedDialog;
+                MaximizeBox = false;
+                MinimizeBox = false;
+                ShowInTaskbar = false;
+                ClientSize = new Size(480, 206);
+                BackColor = Color.FromArgb(0x12, 0x15, 0x1C);
+                ForeColor = Color.FromArgb(0xB9, 0xC1, 0xD0);
+                Font = new Font("Microsoft YaHei UI", 9.5f);
+                try
+                {
+                    Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                }
+                catch (Exception)
+                {
+                }
+
+                Label heading = new Label();
+                heading.Text = chinese
+                    ? (trad ? "正在準備 Java 17" : "正在准备 Java 17")
+                    : "Preparing Java 17";
+                heading.Font = new Font("Microsoft YaHei UI", 13f, FontStyle.Bold);
+                heading.ForeColor = Color.FromArgb(0xE8, 0xEC, 0xF3);
+                heading.AutoSize = false;
+                heading.SetBounds(24, 18, 432, 26);
+
+                status = new Label();
+                status.Text = chinese
+                    ? (trad ? "正在連線 GitHub…" : "正在连接 GitHub…")
+                    : "Connecting to GitHub…";
+                status.AutoSize = false;
+                status.SetBounds(24, 54, 432, 20);
+
+                bar = new ProgressBar();
+                bar.Minimum = 0;
+                bar.Maximum = 100;
+                bar.SetBounds(24, 80, 432, 18);
+
+                detail = new Label();
+                detail.Text = "";
+                detail.ForeColor = Color.FromArgb(0x8B, 0x94, 0xA7);
+                detail.AutoSize = false;
+                detail.SetBounds(24, 106, 432, 18);
+
+                cancelButton = new Button();
+                cancelButton.Text = chinese ? "取消" : "Cancel";
+                cancelButton.SetBounds(372, 148, 84, 30);
+                cancelButton.Click += delegate { CancelDownload(); };
+
+                Controls.Add(heading);
+                Controls.Add(status);
+                Controls.Add(bar);
+                Controls.Add(detail);
+                Controls.Add(cancelButton);
+
+                Shown += delegate { StartDownload(); };
+                FormClosing += OnFormClosing;
+            }
+
+            private void StartDownload()
+            {
+                if (File.Exists(Path.Combine(targetHome, "bin", "javaw.exe")))
+                {
+                    Finish(DialogResult.OK, null);
+                    return;
+                }
+
+                zipPath = Path.Combine(Path.GetTempPath(),
+                    "chaimie-jre17-" + Guid.NewGuid().ToString("N") + ".zip");
+                try
+                {
+                    client = new WebClient();
+                    client.Headers.Add("User-Agent", "ChaimieLauncher/" + BuildInfo.Version);
+                    client.DownloadProgressChanged += OnProgress;
+                    client.DownloadFileCompleted += OnDownloadCompleted;
+                    client.DownloadFileAsync(new Uri(RuntimeUrl), zipPath);
+                }
+                catch (Exception ex)
+                {
+                    Fail(ex.Message);
+                }
+            }
+
+            private void OnProgress(object sender, DownloadProgressChangedEventArgs e)
+            {
+                if (IsDisposed) return;
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        if (IsDisposed) return;
+                        bar.Value = Math.Max(0, Math.Min(100, e.ProgressPercentage));
+                        status.Text = chinese
+                            ? (simplified ? "正在下载 Java 17…" : "正在下載 Java 17…")
+                            : "Downloading Java 17…";
+                        long received = e.BytesReceived / 1024;
+                        long total = e.TotalBytesToReceive > 0 ? e.TotalBytesToReceive / 1024 : 0;
+                        detail.Text = total > 0
+                            ? string.Format("{0:N0} KB / {1:N0} KB", received, total)
+                            : string.Format("{0:N0} KB", received);
+                    });
+                }
+                catch (Exception)
+                {
+                }
+            }
+
+            private void OnDownloadCompleted(object sender, AsyncCompletedEventArgs e)
+            {
+                if (cancelled)
+                {
+                    CleanupZip();
+                    return;
+                }
+                if (e.Error != null)
+                {
+                    CleanupZip();
+                    Fail(e.Error.Message);
+                    return;
+                }
+                if (e.Cancelled)
+                {
+                    CleanupZip();
+                    Finish(DialogResult.Cancel, null);
+                    return;
+                }
+
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        if (IsDisposed) return;
+                        extracting = true;
+                        cancelButton.Enabled = false;
+                        bar.Style = ProgressBarStyle.Marquee;
+                        bar.MarqueeAnimationSpeed = 30;
+                        status.Text = chinese
+                            ? (simplified ? "正在解压 Java 17…" : "正在解壓縮 Java 17…")
+                            : "Unpacking Java 17…";
+                        detail.Text = chinese
+                            ? (simplified ? "首次启动只需准备一次" : "首次啟動只需準備一次")
+                            : "Prepared once on first launch";
+                    });
+                }
+                catch (Exception)
+                {
+                }
+
+                ThreadPool.QueueUserWorkItem(delegate
+                {
+                    try
+                    {
+                        InstallRuntime();
+                        CleanupZip();
+                        Finish(DialogResult.OK, null);
+                    }
+                    catch (Exception ex)
+                    {
+                        CleanupZip();
+                        Fail(ex.Message);
+                    }
+                });
+            }
+
+            private void InstallRuntime()
+            {
+                string temp = Path.Combine(Path.GetTempPath(),
+                    "chaimie-jre17-extract-" + Guid.NewGuid().ToString("N"));
+                try
+                {
+                    ZipFile.ExtractToDirectory(zipPath, temp);
+                    string home = FindJavaHome(temp, 0);
+                    if (home == null)
+                    {
+                        throw new InvalidDataException("The runtime archive does not contain bin\\javaw.exe.");
+                    }
+                    string runtimeDir = Path.GetDirectoryName(targetHome);
+                    Directory.CreateDirectory(runtimeDir);
+                    if (Directory.Exists(targetHome))
+                    {
+                        Directory.Delete(targetHome, true);
+                    }
+                    Directory.Move(home, targetHome);
+                }
+                finally
+                {
+                    try
+                    {
+                        if (Directory.Exists(temp)) Directory.Delete(temp, true);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+
+            private static string FindJavaHome(string dir, int depth)
+            {
+                if (depth > 4) return null;
+                if (File.Exists(Path.Combine(dir, "bin", "javaw.exe"))) return dir;
+                string[] children;
+                try
+                {
+                    children = Directory.GetDirectories(dir);
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+                foreach (string child in children)
+                {
+                    string found = FindJavaHome(child, depth + 1);
+                    if (found != null) return found;
+                }
+                return null;
+            }
+
+            private void CancelDownload()
+            {
+                if (extracting) return;
+                cancelled = true;
+                cancelButton.Enabled = false;
+                try
+                {
+                    if (client != null) client.CancelAsync();
+                }
+                catch (Exception)
+                {
+                }
+                Finish(DialogResult.Cancel, null);
+            }
+
+            private void OnFormClosing(object sender, FormClosingEventArgs e)
+            {
+                if (extracting) return;
+                cancelled = true;
+                try
+                {
+                    if (client != null) client.CancelAsync();
+                }
+                catch (Exception)
+                {
+                }
+            }
+
+            private void CleanupZip()
+            {
+                try
+                {
+                    if (!string.IsNullOrEmpty(zipPath) && File.Exists(zipPath))
+                    {
+                        File.Delete(zipPath);
+                    }
+                }
+                catch (Exception)
+                {
+                }
+            }
+
+            private void Fail(string message)
+            {
+                Finish(DialogResult.Abort, message);
+            }
+
+            private void Finish(DialogResult result, string error)
+            {
+                if (IsDisposed) return;
+                try
+                {
+                    BeginInvoke((MethodInvoker)delegate
+                    {
+                        ErrorMessage = error;
+                        if (!IsDisposed)
+                        {
+                            DialogResult = result;
+                            Close();
+                        }
+                    });
+                }
+                catch (Exception)
+                {
+                }
+            }
+        }
+
         private sealed class PrivacyDialog : Form
         {
             private readonly CheckBox agree;
@@ -632,8 +967,8 @@ namespace ChaimieLauncher
                         "Chaimie Launcher is a local desktop launcher. It has no account system, no telemetry, no ads and no tracker.\n\n" +
                         "1. What we never collect\nIt does not upload, sell or share your game data, files, clipboard or browsing history.\n\n" +
                         "2. Data kept on your device\nOnly the privacy consent, interface language and an empty lock file used to prevent multiple instances are stored in %USERPROFILE%\\.chaimie-desktop. Delete that folder to erase everything.\n\n" +
-                        "3. Network access\nThe app only contacts GitHub when checking for updates. If Java is missing, this launcher asks for your consent first, then opens an official Java download page. It never downloads or installs Java for you.\n\n" +
-                        "4. Java runtime\nThe installer does not bundle a Java runtime. Java 17 or newer must be installed separately. If it is missing or older than 17, the launcher explains the requirement and, after your consent, opens java.com or Eclipse Temurin 17 in your browser.\n\n" +
+                        "3. Network access\nThe app only contacts GitHub (github.com, raw.githubusercontent.com) to check for updates and, if Java 17 or newer is missing, to download a trimmed Java 17 runtime. It uploads no personal data.\n\n" +
+                        "4. Java runtime\nThe installer does not bundle a Java runtime. If Java 17 or newer is not found, the launcher shows this policy first. After you agree, it automatically downloads a trimmed Eclipse Temurin 17 runtime from the official Chaimie downloads repository on GitHub, unpacks it into the launcher's own runtime folder, and uses it. No manual download or system-wide installation is needed.\n\n" +
                         "5. Third parties\nLinks to Discord, Steam, GitHub, YouTube, Twitch and X are handled by your browser and those platforms' own privacy policies.\n\n" +
                         "6. Disclaimer\nThis software is provided as is. Please download it only from the official GitHub repository. The source code is public and can be reviewed.\n\n" +
                         "7. Minors\nUsers under 13 should use this software with a parent or guardian.\n\n" +
@@ -646,8 +981,8 @@ namespace ChaimieLauncher
                         "柴米啟動器是純本機的桌面啟動器，沒有帳號系統、沒有遙測、沒有廣告，也不會追蹤你。\n\n" +
                         "一、我們不會收集什麼\n不會上傳、出售或分享你的遊戲紀錄、檔案、剪貼簿或瀏覽資料。\n\n" +
                         "二、本地保存的內容\n只會在你的電腦上保存隱私政策同意狀態、介面語言，以及一個用於避免重複啟動的空鎖定檔，位置是 %USERPROFILE%\\.chaimie-desktop；刪除該資料夾即可全部清除。\n\n" +
-                        "三、聯網說明\n軟體只在檢查更新時連線 GitHub。若電腦沒有 Java，啟動器會先徵求你的同意，再打開官方 Java 下載頁面；不會自動下載或安裝 Java。\n\n" +
-                        "四、Java 執行環境\n安裝包不內建 Java 執行環境。你需要自行安裝 Java 17 或更新版本；若找不到或版本過舊，啟動器會說明需求，並在你同意後用瀏覽器打開 java.com 或 Eclipse Temurin 17 的下載頁。\n\n" +
+                        "三、聯網說明\n軟體只在檢查更新，以及缺少 Java 17+ 時下載精簡執行環境時，連線 GitHub（github.com、raw.githubusercontent.com）；不會上傳個人資料。\n\n" +
+                        "四、Java 執行環境\n安裝包不內建 Java 執行環境。若找不到 Java 17 或更新版本，啟動器會先顯示本隱私政策；在你同意後，自動從官方 GitHub 下載倉庫取得精簡的 Eclipse Temurin 17 執行環境，解壓縮到啟動器自己的 runtime 資料夾並直接使用，不需要你手動下載或安裝。\n\n" +
                         "五、第三方連結\nDiscord、Steam、GitHub、YouTube、Twitch、X 等連結會交給瀏覽器處理，適用各平台自己的隱私政策。\n\n" +
                         "六、免責聲明\n本軟體按「現狀」提供。請只從官方 GitHub 倉庫下載；原始碼公開，可自行審查。\n\n" +
                         "七、未成年人\n未滿 13 歲的使用者請在家長或監護人陪同下使用。\n\n" +
@@ -658,8 +993,8 @@ namespace ChaimieLauncher
                     "柴米启动器是纯本机的桌面启动器，没有账号系统、没有遥测、没有广告，也不会追踪你。\n\n" +
                     "一、我们不会收集什么\n不会上传、出售或分享你的游戏记录、文件、剪贴板或浏览数据。\n\n" +
                     "二、本地保存的内容\n只会在你的电脑上保存隐私政策同意状态、界面语言，以及一个用于避免重复启动的空锁定文件，位置是 %USERPROFILE%\\.chaimie-desktop；删除该文件夹即可全部清除。\n\n" +
-                    "三、联网说明\n软件只在检查更新时连接 GitHub。若电脑没有 Java，启动器会先征求你的同意，再打开官方 Java 下载页面；不会自动下载或安装 Java。\n\n" +
-                    "四、Java 运行环境\n安装包不内置 Java 运行环境。你需要自行安装 Java 17 或更新版本；若找不到或版本过旧，启动器会说明需求，并在你同意后用浏览器打开 java.com 或 Eclipse Temurin 17 的下载页。\n\n" +
+                    "三、联网说明\n软件只在检查更新，以及缺少 Java 17+ 时下载精简运行环境时，连接 GitHub（github.com、raw.githubusercontent.com）；不会上传个人数据。\n\n" +
+                    "四、Java 运行环境\n安装包不内置 Java 运行环境。若找不到 Java 17 或更新版本，启动器会先显示本隐私政策；在你同意后，自动从官方 GitHub 下载仓库取得精简的 Eclipse Temurin 17 运行环境，解压到启动器自己的 runtime 文件夹并直接使用，不需要你手动下载或安装。\n\n" +
                     "五、第三方链接\nDiscord、Steam、GitHub、YouTube、Twitch、X 等链接会交给浏览器处理，适用各平台自己的隐私政策。\n\n" +
                     "六、免责声明\n本软件按「现状」提供。请只从官方 GitHub 仓库下载；源代码公开，可自行审查。\n\n" +
                     "七、未成年人\n未满 13 岁的使用者请在家长或监护人陪同下使用。\n\n" +
