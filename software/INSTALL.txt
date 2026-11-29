@@ -1,22 +1,30 @@
-柴米 Chaimie · 桌面版 1.0.0
+柴米啟動器 Chaimie Launcher 2.0.0
 
-需要 Java 17 或更新版本。
+需要 Java 17 或更新版本；安裝包不內建 Java 執行環境。
 
-Windows:
-  双击 run.bat
+Windows（安裝程式的安裝目錄）:
+  雙擊 ChaimieLauncher.exe
+  （若未安裝 Java 17+，啟動器會先顯示隱私政策，同意後引導到官方下載頁面）
+
+直接執行 jar:
+  javaw -jar ChaimieDesktop.jar
+  或
+  java -jar ChaimieDesktop.jar
 
 macOS / Linux:
   chmod +x run.sh
   ./run.sh
 
-或者:
-  java -jar ChaimieDesktop.jar
+首次啟動會先顯示《隱私政策》，閱讀並勾選同意後才能進入。
+啟動器把網站的文章與隱私政策打包在 jar 內，可以離線閱讀。
+檢查更新只會讀取 GitHub 上的版本清單；有新版時會打開下載頁面。
 
-首次启动会先显示《隐私政策》，阅读并勾选同意后才能进入。
-软件启动时会检查 GitHub 上的新版本；发现更新后可下载新的 jar。
+Java 17 下載：
+https://www.java.com/download/
+https://adoptium.net/temurin/releases/?version=17
 
-隐私政策：
+隱私政策：
 https://chaimie2026.github.io/my-blog/privacy.html
 
-项目地址：
+專案地址：
 https://github.com/Chaimie2026/my-blog

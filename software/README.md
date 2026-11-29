@@ -1,75 +1,75 @@
-# 柴米 Chaimie · 桌面版
+# 柴米啟動器 · Chaimie Launcher
 
-Java 17 + Swing 写的桌面客户端，界面沿用网站的深色主题。
+Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連結與隱私政策都打包在安裝包裡，啟動後可以離線閱讀。
 
 ## 功能
 
-- 首页：介绍、统计、最新笔记
-- 最新笔记：查看最近更新的两篇笔记，并可打开网站阅读全文
-- 代码下载：下载桌面软件安装包、网页源代码、软件源代码
-- 首次启动：必须先阅读并同意《隐私政策》
-- 自动更新：启动时读取 GitHub 上的 `downloads/version.properties`，发现新版本后可下载新的 jar
+- PCL 風格的自繪視窗：自訂標題列、側邊導覽、啟動畫面與視窗按鈕
+- 首頁、最新筆記、筆記詳情、社群、關於、隱私政策
+- 繁體中文 / 简体中文 / English 三語切換，記住上次選擇
+- 兩篇筆記與隱私政策隨包提供，離線可讀
+- 原始碼 ZIP 直接從 GitHub 下載
+- 首次啟動必須閱讀並同意《隱私政策》
+- 安裝程式不內建 Java；由 `ChaimieLauncher.exe` 偵測 Java 17+，找不到時先顯示隱私政策，同意後才引導到官方下載頁面
+- 檢查更新只讀取 GitHub 版本清單，有新版本時打開下載頁面
 
-## 本地构建
+## Windows 建置
 
-需要 JDK 17 或更新版本。
-
-Windows：
+需要 JDK 17 或更新版本；建置安裝程式還需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
 
 ```powershell
+# 只建 jar 與啟動器
 .\build.ps1
+
+# 建 jar、啟動器與安裝程式
+.\build.ps1 -Installer
 ```
 
-macOS / Linux：
+產物：
+
+- `build/ChaimieDesktop.jar`
+- `build/package/ChaimieLauncher.exe`
+- `build/installer/ChaimieDesktop-Setup-2.0.0.exe`（使用 `-Installer` 時）
+
+## macOS / Linux
 
 ```bash
-chmod +x build.sh
+chmod +x build.sh run.sh
 ./build.sh
+./run.sh
 ```
 
-构建产物：`build/ChaimieDesktop.jar`
-
-直接运行：
-
-```bash
-java -jar build/ChaimieDesktop.jar
-```
-
-## 目录
+## 目錄
 
 ```
 software/
 ├── src/com/chaimie/desktop/
-│   ├── ChaimieDesktopApp.java   主窗口与页面
-│   ├── Ui.java                  Swing 主题与组件
-│   ├── Privacy.java             隐私政策与同意状态
-│   ├── Updater.java             GitHub 更新检查与下载
-│   └── DownloadService.java     源码/安装包下载
-├── build.ps1
-├── build.sh
-└── README.md
+│   ├── ChaimieDesktopApp.java   主視窗、頁面與啟動畫面
+│   ├── Ui.java                  Swing 主題與元件
+│   ├── I18n.java                三語文案與語言設定
+│   ├── ContentStore.java        讀取打包的網站內容
+│   ├── Html.java                深色 HTML 閱讀面板
+│   ├── Privacy.java             首次啟動的隱私同意
+│   └── Updater.java             GitHub 版本檢查
+├── src/resources/content/       打包的筆記與隱私政策
+├── launcher/ChaimieLauncher.cs  偵測 Java 的 Windows 啟動器
+├── installer/                   Inno Setup 腳本與 Java 說明
+├── make-icon.ps1                產生 PNG / ICO 圖示
+└── build.ps1
 ```
 
-## 自动更新
-
-版本清单地址：
+## 版本清單
 
 ```
 https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/version.properties
 ```
 
-格式：
-
 ```properties
-version=1.0.0
-url=https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/ChaimieDesktop.jar
-sha256=...
-notes=更新说明
+version=2.0.0
+url=https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/ChaimieDesktop-Setup-2.0.0.exe
+notes=更新說明
 ```
 
-发布新版本时：更新 `ChaimieDesktopApp.VERSION`，重新构建 jar，上传 jar，更新清单里的 `version`、`url`、`sha256` 和 `notes`。
+## 隱私
 
-## 隐私
-
-软件不收集、不上传、不出售个人数据；没有账号、遥测和广告。
-本地只保存隐私同意状态、界面偏好和更新缓存，位于 `~/.chaimie-desktop`，删除该文件夹即可清除。
+不收集、不上傳、不出售個人資料；沒有帳號、遙測和廣告。本地只保存隱私同意狀態與介面語言，位於 `~/.chaimie-desktop`，刪除該資料夾即可清除。安裝程式不內建 Java 執行環境。
