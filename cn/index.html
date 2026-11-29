@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hans" data-theme="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,9 +63,8 @@
       <div class="container">
         <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">Gamer Logbook</p>
         <h1 class="reveal" data-i18n-html="hero.title">游戏里的这些事，<br>值得被<em>记录下来</em>。</h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">我是柴米（Chaimie），一名学生。平时最爱沙盒创造、点击放置，还有剧情好玩的游戏。这里放我的游戏笔记，想一起玩就从下面进来。</p>
         <div class="hero__meta reveal">
-          <span data-i18n-html="hero.stat.posts"><strong>5</strong> 篇笔记</span>
+          <span data-i18n-html="hero.stat.posts"><strong>2</strong> 篇笔记</span>
           <span data-i18n-html="hero.stat.founded">始于 <strong>2026</strong> 年</span>
           <span data-i18n-html="hero.stat.discord"><strong>Discord</strong> 社区</span>
           <span data-i18n-html="hero.stat.steam"><strong>Steam</strong> 群组</span>
@@ -128,7 +127,7 @@
           <p data-i18n="posts.sub">按发布时间倒序排列</p>
         </div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <span class="count" data-post-count="" data-i18n="posts.count">5 篇</span>
+          <span class="count" data-post-count="" data-i18n="posts.count">2 篇</span>
           <label class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="11" cy="11" r="7"></circle>
@@ -142,21 +141,44 @@
       <div class="tag-bar" role="group" aria-label="依標籤篩選">
         <button class="tag-chip is-active" type="button" data-tag-filter="全部" data-i18n="tag.all" aria-pressed="true">全部</button>
         <button class="tag-chip" type="button" data-tag-filter="公告" data-i18n="tag.notice" aria-pressed="false">公告</button>
-        <button class="tag-chip" type="button" data-tag-filter="連線" data-i18n="tag.coop" aria-pressed="false">联机</button>
-        <button class="tag-chip" type="button" data-tag-filter="推薦" data-i18n="tag.rec" aria-pressed="false">推荐</button>
-        <button class="tag-chip" type="button" data-tag-filter="攻略" data-i18n="tag.guide" aria-pressed="false">攻略</button>
-        <button class="tag-chip" type="button" data-tag-filter="代碼審查" data-i18n="tag.review" aria-pressed="false">代码审查</button>
       </div>
 
       <div class="post-grid" data-post-grid="">
+        <!-- 文章 6 -->
+        <article class="post-card reveal" data-tags="公告" data-search="内容清理完成：首页只留一篇公告 这次把网站内容重新收敛：下架四篇旧文章，只保留代码审查公告并改归「公告」，同时删除首页自我介绍。 公告">
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <span data-i18n="card6.date">2026 年 11 月 30 日</span>
+              <span class="dot"></span>
+              <span data-i18n="card6.read">5 分钟阅读</span>
+              <span class="tag" data-i18n="card6.tag">公告</span>
+            </div>
+            <h3 class="post-card__title">
+              <a href="posts/content-cleanup.html" data-i18n="card6.title">内容清理完成：首页只留一篇公告</a>
+            </h3>
+            <p class="post-card__excerpt" data-i18n="card6.excerpt">
+              下架四篇旧文章，只保留代码审查公告并改归「公告」，同步首页、i18n、sitemap 与 README，附完整变更报告 PDF。
+            </p>
+            <a class="post-card__more" href="posts/content-cleanup.html">
+              <span data-i18n="posts.more">阅读全文</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="post-card__cover">
+            <img src="../assets/img/code-review-cover.png" alt="内容清理与代码整理封面" width="1600" height="900" loading="lazy">
+          </div>
+        </article>
+
         <!-- 文章 5 -->
-        <article class="post-card reveal" data-tags="代碼審查" data-search="代码审查：把 12 条问题逐条修掉 从可访问性、SEO 到多语言目录，把一次代码审查提出的 12 条问题全部关掉，附上实际修改的代码片段。 代码审查">
+        <article class="post-card reveal" data-tags="公告" data-search="代码审查：把 12 条问题逐条修掉 从可访问性、SEO 到多语言目录，把一次代码审查提出的 12 条问题全部关掉，附上实际修改的代码片段。 公告">
           <div class="post-card__body">
             <div class="post-card__meta">
               <span data-i18n="card5.date">2026 年 11 月 29 日</span>
               <span class="dot"></span>
               <span data-i18n="card5.read">6 分钟阅读</span>
-              <span class="tag" data-i18n="card5.tag">代码审查</span>
+              <span class="tag" data-i18n="card5.tag">公告</span>
             </div>
             <h3 class="post-card__title">
               <a href="posts/code-review.html" data-i18n="card5.title">代码审查：把 12 条问题逐条修掉</a>
@@ -174,105 +196,6 @@
           </div>
         </article>
 
-        <!-- 文章 4 -->
-        <article class="post-card reveal" data-tags="攻略" data-search="怎么下载 PCL：Minecraft 启动器安装指南 最新版 PCL 关闭了 Minecraft 的下载功能，这篇带你退到 2.13.1.0：找到 Source code.zip、第一次打开，以及为什么下载后不要点更新。 攻略">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card4.date">2026 年 11 月 28 日</span>
-              <span class="dot"></span>
-              <span data-i18n="card4.read">4 分钟阅读</span>
-              <span class="tag" data-i18n="card4.tag">攻略</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/pcl-download-guide.html" data-i18n="card4.title">怎么下载 PCL：Minecraft 启动器安装指南</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card4.excerpt">最新版 PCL 关闭了 Minecraft 的下载功能，这篇带你退到 2.13.1.0：找到 Source code.zip、第一次打开，以及为什么下载后不要点更新。</p>
-            <a class="post-card__more" href="posts/pcl-download-guide.html">
-              <span data-i18n="posts.more">阅读全文</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/pcl-cover.png" alt="PCL 官方標誌" width="1200" height="675" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 1 -->
-        <article class="post-card reveal" data-tags="公告" data-search="欢迎来到柴米的游戏角落 这里会写什么、为什么单独开一个站，以及怎么加入我的 Discord 和 Steam 群组。第一篇，先把门牌钉上。 公告">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card1.date">2026 年 11 月 26 日</span>
-              <span class="dot"></span>
-              <span data-i18n="card1.read">3 分钟阅读</span>
-              <span class="tag" data-i18n="card1.tag">公告</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/welcome-to-chaimie.html" data-i18n="card1.title">欢迎来到柴米的游戏角落</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card1.excerpt">这里会写什么、为什么单独开一个站，以及怎么加入我的 Discord 和 Steam 群组。第一篇，先把门牌钉上。</p>
-            <a class="post-card__more" href="posts/welcome-to-chaimie.html">
-              <span data-i18n="posts.more">阅读全文</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/welcome-cover.jpg" alt="夜晚的深色遊戲桌面與發光鍵盤" width="2560" height="1440" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 2 -->
-        <article class="post-card reveal" data-tags="連線|攻略" data-search="怎么加入我的 Discord 与 Steam 群组 两个入口分别适合做什么、进群之后怎么找人组队，还有几条希望大家一起遵守的规矩。新朋友从这里开始。 联机">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card2.date">2026 年 11 月 20 日</span>
-              <span class="dot"></span>
-              <span data-i18n="card2.read">5 分钟阅读</span>
-              <span class="tag" data-i18n="card2.tag">联机</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/join-community.html" data-i18n="card2.title">怎么加入我的 Discord 与 Steam 群组</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card2.excerpt">两个入口分别适合做什么、进群之后怎么找人组队，还有几条希望大家一起遵守的规矩。新朋友从这里开始。</p>
-            <a class="post-card__more" href="posts/join-community.html">
-              <span data-i18n="posts.more">阅读全文</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/join-cover.jpg" alt="手柄與網路節點連接的抽象插畫" width="1216" height="912" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 3 -->
-        <article class="post-card reveal" data-tags="推薦" data-search="沙盒、点击与剧情：我平时在玩的三类游戏 不追大作，只聊真正玩得下去的东西：Minecraft、GMOD，还有那些让人一点就停不下来的游戏。 推荐">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card3.date">2026 年 11 月 12 日</span>
-              <span class="dot"></span>
-              <span data-i18n="card3.read">8 分钟阅读</span>
-              <span class="tag" data-i18n="card3.tag">推荐</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/indie-games-2026.html" data-i18n="card3.title">沙盒、点击与剧情：我平时在玩的三类游戏</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card3.excerpt">不追大作，只聊真正玩得下去的东西：Minecraft、GMOD，还有那些让人一点就停不下来的游戏。</p>
-            <a class="post-card__more" href="posts/indie-games-2026.html">
-              <span data-i18n="posts.more">阅读全文</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/indie-cover.jpg" alt="方塊風格的沙盒世界插畫" width="1216" height="912" loading="lazy">
-          </div>
-        </article>
       </div>
 
       <div class="empty-state" data-empty-state="">

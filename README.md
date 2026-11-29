@@ -76,9 +76,8 @@ ai部署GitHub/
 │       ├── logo-180.png    大圖（手機主畫面圖示）
 │       └── favicon-64.png  瀏覽器分頁圖示
 └── posts/
-    ├── welcome-to-chaimie.html     歡迎來到柴米的遊戲角落
-    ├── join-community.html         怎麼加入 Discord 與 Steam 群組
-    └── indie-games-2026.html       沙盒、點擊與劇情：我平常在玩的三類遊戲
+    ├── content-cleanup.html        內容清理完成：首頁只留一篇公告（公告）
+    └── code-review.html            代碼審查：把 12 條問題逐條修掉（公告）
 ```
 
 ---
@@ -96,7 +95,7 @@ ai部署GitHub/
 
 ## 五、怎麼加一篇新筆記
 
-1. 複製 `posts` 裡任一個 `.html`（例如 `welcome-to-chaimie.html`），改成新檔名，例如 `my-note.html`。
+1. 複製 `posts` 裡任一個 `.html`（例如 `code-review.html`），改成新檔名，例如 `my-note.html`。
 2. 用記事本打開，改 `<h1>`、日期、閱讀時長、標籤與 `<div class="prose">` 裡的正文。
 3. 打開 `index.html`，複製一整塊 `<article class="post-card"> … </article>`，
    改標題、摘要、日期、標籤，以及兩處 `href="posts/新檔名.html"`。

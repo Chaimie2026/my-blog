@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,9 +63,8 @@
       <div class="container">
         <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">Gamer Logbook</p>
         <h1 class="reveal" data-i18n-html="hero.title">The little things in games<br>are worth <em>writing down</em>.</h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">I'm Chaimie, a student. Most of my time goes to sandbox building, idle clickers and games with a good story. This is where I keep my game notes — come play with us.</p>
         <div class="hero__meta reveal">
-          <span data-i18n-html="hero.stat.posts"><strong>5</strong> notes</span>
+          <span data-i18n-html="hero.stat.posts"><strong>2</strong> notes</span>
           <span data-i18n-html="hero.stat.founded">Started in <strong>2026</strong></span>
           <span data-i18n-html="hero.stat.discord"><strong>Discord</strong> community</span>
           <span data-i18n-html="hero.stat.steam"><strong>Steam</strong> group</span>
@@ -128,7 +127,7 @@
           <p data-i18n="posts.sub">Newest first</p>
         </div>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <span class="count" data-post-count="" data-i18n="posts.count">5 notes</span>
+          <span class="count" data-post-count="" data-i18n="posts.count">2 notes</span>
           <label class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="11" cy="11" r="7"></circle>
@@ -142,21 +141,44 @@
       <div class="tag-bar" role="group" aria-label="依標籤篩選">
         <button class="tag-chip is-active" type="button" data-tag-filter="全部" data-i18n="tag.all" aria-pressed="true">All</button>
         <button class="tag-chip" type="button" data-tag-filter="公告" data-i18n="tag.notice" aria-pressed="false">Notices</button>
-        <button class="tag-chip" type="button" data-tag-filter="連線" data-i18n="tag.coop" aria-pressed="false">Co-op</button>
-        <button class="tag-chip" type="button" data-tag-filter="推薦" data-i18n="tag.rec" aria-pressed="false">Picks</button>
-        <button class="tag-chip" type="button" data-tag-filter="攻略" data-i18n="tag.guide" aria-pressed="false">Guides</button>
-        <button class="tag-chip" type="button" data-tag-filter="代碼審查" data-i18n="tag.review" aria-pressed="false">Code Review</button>
       </div>
 
       <div class="post-grid" data-post-grid="">
+        <!-- 文章 6 -->
+        <article class="post-card reveal" data-tags="公告" data-search="Content cleanup: one notice, one clear homepage Four older posts removed, only the code review notice kept and moved to Notice, homepage introduction removed. Notice">
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <span data-i18n="card6.date">November 30, 2026</span>
+              <span class="dot"></span>
+              <span data-i18n="card6.read">5 min read</span>
+              <span class="tag" data-i18n="card6.tag">Notice</span>
+            </div>
+            <h3 class="post-card__title">
+              <a href="posts/content-cleanup.html" data-i18n="card6.title">Content cleanup: one notice, one clear homepage</a>
+            </h3>
+            <p class="post-card__excerpt" data-i18n="card6.excerpt">
+              Four older posts removed, only the code review notice kept and moved to Notice. Homepage, i18n, sitemap and README updated, with the full PDF report.
+            </p>
+            <a class="post-card__more" href="posts/content-cleanup.html">
+              <span data-i18n="posts.more">Read more</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="post-card__cover">
+            <img src="../assets/img/code-review-cover.png" alt="Content cleanup and code update cover" width="1600" height="900" loading="lazy">
+          </div>
+        </article>
+
         <!-- 文章 5 -->
-        <article class="post-card reveal" data-tags="代碼審查" data-search="Code review: closing 12 issues, one by one Accessibility, SEO and multilingual structure, plus the code changes that closed all 12 review findings. Code Review">
+        <article class="post-card reveal" data-tags="公告" data-search="Code review: closing 12 issues, one by one Accessibility, SEO and multilingual structure, plus the code changes that closed all 12 review findings. Notice">
           <div class="post-card__body">
             <div class="post-card__meta">
               <span data-i18n="card5.date">November 29, 2026</span>
               <span class="dot"></span>
               <span data-i18n="card5.read">6 min read</span>
-              <span class="tag" data-i18n="card5.tag">Code Review</span>
+              <span class="tag" data-i18n="card5.tag">Notice</span>
             </div>
             <h3 class="post-card__title">
               <a href="posts/code-review.html" data-i18n="card5.title">Code review: closing 12 issues, one by one</a>
@@ -174,105 +196,6 @@
           </div>
         </article>
 
-        <!-- 文章 4 -->
-        <article class="post-card reveal" data-tags="攻略" data-search="How to download PCL: a Minecraft launcher guide The latest PCL disabled Minecraft downloads. This guide steps back to 2.13.1.0: find Source code.zip, open it for the first time, and skip the update button. Guide">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card4.date">November 28, 2026</span>
-              <span class="dot"></span>
-              <span data-i18n="card4.read">4 min read</span>
-              <span class="tag" data-i18n="card4.tag">Guide</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/pcl-download-guide.html" data-i18n="card4.title">How to download PCL: a Minecraft launcher guide</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card4.excerpt">The latest PCL disabled Minecraft downloads. This guide steps back to 2.13.1.0: find Source code.zip, open it for the first time, and skip the update button.</p>
-            <a class="post-card__more" href="posts/pcl-download-guide.html">
-              <span data-i18n="posts.more">Read more</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/pcl-cover.png" alt="PCL 官方標誌" width="1200" height="675" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 1 -->
-        <article class="post-card reveal" data-tags="公告" data-search="Welcome to Chaimie's game corner What I'll write about, why I made a separate site, and how to join my Discord and Steam group. First post: nail the sign on the door. Notice">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card1.date">November 26, 2026</span>
-              <span class="dot"></span>
-              <span data-i18n="card1.read">3 min read</span>
-              <span class="tag" data-i18n="card1.tag">Notice</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/welcome-to-chaimie.html" data-i18n="card1.title">Welcome to Chaimie's game corner</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card1.excerpt">What I'll write about, why I made a separate site, and how to join my Discord and Steam group. First post: nail the sign on the door.</p>
-            <a class="post-card__more" href="posts/welcome-to-chaimie.html">
-              <span data-i18n="posts.more">Read more</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/welcome-cover.jpg" alt="夜晚的深色遊戲桌面與發光鍵盤" width="2560" height="1440" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 2 -->
-        <article class="post-card reveal" data-tags="連線|攻略" data-search="How to join my Discord and Steam group What each door is for, how to find people to play with, and a few simple rules. New friends start here. Co-op">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card2.date">November 20, 2026</span>
-              <span class="dot"></span>
-              <span data-i18n="card2.read">5 min read</span>
-              <span class="tag" data-i18n="card2.tag">Co-op</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/join-community.html" data-i18n="card2.title">How to join my Discord and Steam group</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card2.excerpt">What each door is for, how to find people to play with, and a few simple rules. New friends start here.</p>
-            <a class="post-card__more" href="posts/join-community.html">
-              <span data-i18n="posts.more">Read more</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/join-cover.jpg" alt="手柄與網路節點連接的抽象插畫" width="1216" height="912" loading="lazy">
-          </div>
-        </article>
-
-        <!-- 文章 3 -->
-        <article class="post-card reveal" data-tags="推薦" data-search="Sandbox, clickers and story: the three kinds of games I play No blockbuster chasing — just what I actually keep playing: Minecraft, GMod, and games that are impossible to put down. Picks">
-          <div class="post-card__body">
-            <div class="post-card__meta">
-              <span data-i18n="card3.date">November 12, 2026</span>
-              <span class="dot"></span>
-              <span data-i18n="card3.read">8 min read</span>
-              <span class="tag" data-i18n="card3.tag">Picks</span>
-            </div>
-            <h3 class="post-card__title">
-              <a href="posts/indie-games-2026.html" data-i18n="card3.title">Sandbox, clickers and story: the three kinds of games I play</a>
-            </h3>
-            <p class="post-card__excerpt" data-i18n="card3.excerpt">No blockbuster chasing — just what I actually keep playing: Minecraft, GMod, and games that are impossible to put down.</p>
-            <a class="post-card__more" href="posts/indie-games-2026.html">
-              <span data-i18n="posts.more">Read more</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </a>
-          </div>
-          <div class="post-card__cover">
-            <img src="../assets/img/indie-cover.jpg" alt="方塊風格的沙盒世界插畫" width="1216" height="912" loading="lazy">
-          </div>
-        </article>
       </div>
 
       <div class="empty-state" data-empty-state="">
