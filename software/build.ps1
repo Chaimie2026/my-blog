@@ -11,6 +11,12 @@ $build = Join-Path $root 'build'
 $jar = Join-Path $build 'ChaimieDesktop.jar'
 $package = Join-Path $build 'package'
 
+$versionFile = Join-Path $root 'VERSION'
+if (-not (Test-Path $versionFile)) { throw 'VERSION file is missing.' }
+$version = (Get-Content -Raw $versionFile).Trim()
+if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "VERSION must look like 1.2.3, got: $version" }
+Write-Host "Version: $version"
+
 function Find-Jdk {
     if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME 'bin\javac.exe'))) {
         return $env:JAVA_HOME
@@ -45,6 +51,7 @@ if ($LASTEXITCODE -ne 0) { throw 'javac failed' }
 
 Copy-Item (Join-Path $src 'resources\*') -Destination $classes -Recurse -Force
 Copy-Item (Join-Path $build 'icon.png') -Destination (Join-Path $classes 'icon.png') -Force
+Copy-Item $versionFile -Destination (Join-Path $classes 'version.txt') -Force
 
 & $jarTool --create --file $jar --main-class com.chaimie.desktop.ChaimieDesktopApp -C $classes .
 if ($LASTEXITCODE -ne 0) { throw 'jar failed' }
@@ -58,11 +65,31 @@ Copy-Item (Join-Path $build 'icon.ico') $package
 
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (Test-Path $csc) {
+    $assemblyVersion = if (($version -split '\.').Count -ge 4) { $version } else { "$version.0" }
+    $launcherVersion = @"
+using System.Reflection;
+
+[assembly: AssemblyTitle("Chaimie Launcher")]
+[assembly: AssemblyProduct("Chaimie Launcher")]
+[assembly: AssemblyVersion("$assemblyVersion")]
+[assembly: AssemblyFileVersion("$assemblyVersion")]
+
+namespace ChaimieLauncher
+{
+    internal static class BuildInfo
+    {
+        public const string Version = "$version";
+    }
+}
+"@
+    [System.IO.File]::WriteAllText((Join-Path $build 'LauncherVersion.cs'), $launcherVersion,
+        (New-Object System.Text.UTF8Encoding($false)))
     & $csc /nologo /target:winexe /platform:anycpu /optimize+ `
         "/win32icon:$(Join-Path $build 'icon.ico')" `
         "/out:$(Join-Path $package 'ChaimieLauncher.exe')" `
         /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-        (Join-Path $root 'launcher\ChaimieLauncher.cs')
+        (Join-Path $root 'launcher\ChaimieLauncher.cs') `
+        (Join-Path $build 'LauncherVersion.cs')
     if ($LASTEXITCODE -ne 0) { throw 'launcher compile failed' }
     Write-Host "Built launcher"
 } else {
@@ -80,7 +107,7 @@ if ($Installer) {
     $infoTarget = Join-Path $package 'JAVA-REQUIREMENT.txt'
     $text = Get-Content -Raw -Encoding UTF8 $infoSource
     [System.IO.File]::WriteAllText($infoTarget, $text, (New-Object System.Text.UTF8Encoding($true)))
-    & $iscc (Join-Path $root 'installer\ChaimieDesktop.iss')
+    & $iscc "/DMyAppVersion=$version" (Join-Path $root 'installer\ChaimieDesktop.iss')
     if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
 }
 

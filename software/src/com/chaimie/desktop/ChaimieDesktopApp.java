@@ -16,13 +16,13 @@ import java.util.Map;
  * community links and privacy policy so they can be read offline.
  */
 public class ChaimieDesktopApp extends JFrame {
-    public static final String VERSION = "2.0.0";
+    public static final String VERSION = Version.value();
 
     private static final String SITE = "https://chaimie2026.github.io/my-blog/";
     private static final String RAW = "https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/";
-    private static final String WEB_SOURCE_ZIP = RAW + "chaimie-web-source-2.0.0.zip";
-    private static final String APP_SOURCE_ZIP = RAW + "chaimie-desktop-source-2.0.0.zip";
-    private static final String INSTALLER = RAW + "ChaimieDesktop-Setup-2.0.0.exe";
+    private static final String WEB_SOURCE_ZIP = RAW + "chaimie-web-source-" + VERSION + ".zip";
+    private static final String APP_SOURCE_ZIP = RAW + "chaimie-desktop-source-" + VERSION + ".zip";
+    private static final String INSTALLER = RAW + "ChaimieDesktop-Setup-" + VERSION + ".exe";
     private static final String GITHUB = "https://github.com/Chaimie2026/my-blog";
 
     private static final String DISCORD = "https://discord.gg/gscmWhFmUf";

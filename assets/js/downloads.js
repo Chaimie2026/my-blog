@@ -2,6 +2,27 @@
 (function () {
   "use strict";
 
+  var release = window.CHAIMIE_RELEASE;
+  if (release) {
+    var versionNodes = document.querySelectorAll("[data-release-version]");
+    for (var i = 0; i < versionNodes.length; i++) {
+      versionNodes[i].textContent = release.version || "";
+    }
+    var assets = {
+      installer: release.installer,
+      "web-source": release.webSource,
+      "app-source": release.appSource
+    };
+    var assetNodes = document.querySelectorAll("[data-release-asset]");
+    for (var j = 0; j < assetNodes.length; j++) {
+      var url = assets[assetNodes[j].getAttribute("data-release-asset")];
+      if (url) {
+        assetNodes[j].setAttribute("data-download", url);
+        assetNodes[j].setAttribute("href", url);
+      }
+    }
+  }
+
   var links = document.querySelectorAll("[data-download]");
   if (!links.length) return;
 

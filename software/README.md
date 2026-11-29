@@ -13,23 +13,33 @@ Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連�
 - 安裝程式不內建 Java；由 `ChaimieLauncher.exe` 偵測 Java 17+，找不到時先顯示隱私政策，同意後才引導到官方下載頁面
 - 檢查更新只讀取 GitHub 版本清單，有新版本時打開下載頁面
 
-## Windows 建置
+## 版本单一来源
 
-需要 JDK 17 或更新版本；建置安裝程式還需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
+版本号只写在 `VERSION` 文件里。`build.ps1` 会把它写进 jar 的 `version.txt`、生成 `LauncherVersion.cs`、并通过 `/DMyAppVersion` 传给安装脚本；`release.ps1` 再用它生成下载文件名、`version.properties` 和 `assets/js/release-info.js`。
+
+发版时只需改 `VERSION`，然后运行：
 
 ```powershell
-# 只建 jar 與啟動器
-.\build.ps1
-
-# 建 jar、啟動器與安裝程式
-.\build.ps1 -Installer
+.\release.ps1
 ```
 
-產物：
+## Windows 建置
+
+需要 JDK 17 或更新版本；建置安装程式还需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
+
+```powershell
+# 只建 jar 与启动器
+.\build.ps1
+
+# 建置 + 打包下载文件（安装程式、源码 ZIP、version.properties）
+.\release.ps1
+```
+
+产物：
 
 - `build/ChaimieDesktop.jar`
 - `build/package/ChaimieLauncher.exe`
-- `build/installer/ChaimieDesktop-Setup-2.0.0.exe`（使用 `-Installer` 時）
+- `build/installer/ChaimieDesktop-Setup-<version>.exe`
 
 ## macOS / Linux
 
@@ -65,11 +75,11 @@ https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/version.pro
 ```
 
 ```properties
-version=2.0.0
-url=https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/ChaimieDesktop-Setup-2.0.0.exe
+version=<VERSION>
+url=https://raw.githubusercontent.com/Chaimie2026/my-blog/main/downloads/ChaimieDesktop-Setup-<VERSION>.exe
 notes=更新說明
 ```
 
 ## 隱私
 
-不收集、不上傳、不出售個人資料；沒有帳號、遙測和廣告。本地只保存隱私同意狀態與介面語言，位於 `~/.chaimie-desktop`，刪除該資料夾即可清除。安裝程式不內建 Java 執行環境。
+不收集、不上傳、不出售個人資料；沒有帳號、遙測和廣告。本地只保存隱私同意狀態、介面語言，以及避免重複啟動的空鎖定檔，位於 `~/.chaimie-desktop`，刪除該資料夾即可清除。安裝程式不內建 Java 執行環境。

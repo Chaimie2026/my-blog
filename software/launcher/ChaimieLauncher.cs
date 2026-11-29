@@ -9,16 +9,10 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: System.Reflection.AssemblyTitle("Chaimie Launcher")]
-[assembly: System.Reflection.AssemblyProduct("Chaimie Launcher")]
-[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
-
 namespace ChaimieLauncher
 {
     internal static class Program
     {
-        private const string AppVersion = "2.0.0";
         private const string PrivacyVersion = "2.0";
         private const string JavaDownload = "https://www.java.com/download/";
         private const string TemurinDownload = "https://adoptium.net/temurin/releases/?version=17";
@@ -555,9 +549,9 @@ namespace ChaimieLauncher
 
                 Label sub = new Label();
                 sub.Text = chinese
-                    ? (trad ? "柴米啟動器 v" + AppVersion + " · 隱私政策版本 " + PrivacyVersion
-                            : "柴米启动器 v" + AppVersion + " · 隐私政策版本 " + PrivacyVersion)
-                    : "Chaimie Launcher v" + AppVersion + " · Privacy Policy version " + PrivacyVersion;
+                    ? (trad ? "柴米啟動器 v" + BuildInfo.Version + " · 隱私政策版本 " + PrivacyVersion
+                            : "柴米启动器 v" + BuildInfo.Version + " · 隐私政策版本 " + PrivacyVersion)
+                    : "Chaimie Launcher v" + BuildInfo.Version + " · Privacy Policy version " + PrivacyVersion;
                 sub.ForeColor = Color.FromArgb(0x8B, 0x94, 0xA7);
                 sub.AutoSize = false;
                 sub.SetBounds(26, 54, 588, 22);
@@ -637,7 +631,7 @@ namespace ChaimieLauncher
                     return
                         "Chaimie Launcher is a local desktop launcher. It has no account system, no telemetry, no ads and no tracker.\n\n" +
                         "1. What we never collect\nIt does not upload, sell or share your game data, files, clipboard or browsing history.\n\n" +
-                        "2. Data kept on your device\nOnly the privacy consent, interface language and update cache are stored in %USERPROFILE%\\.chaimie-desktop. Delete that folder to erase everything.\n\n" +
+                        "2. Data kept on your device\nOnly the privacy consent, interface language and an empty lock file used to prevent multiple instances are stored in %USERPROFILE%\\.chaimie-desktop. Delete that folder to erase everything.\n\n" +
                         "3. Network access\nThe app only contacts GitHub when checking for updates. If Java is missing, this launcher asks for your consent first, then opens an official Java download page. It never downloads or installs Java for you.\n\n" +
                         "4. Java runtime\nThe installer does not bundle a Java runtime. Java 17 or newer must be installed separately. If it is missing or older than 17, the launcher explains the requirement and, after your consent, opens java.com or Eclipse Temurin 17 in your browser.\n\n" +
                         "5. Third parties\nLinks to Discord, Steam, GitHub, YouTube, Twitch and X are handled by your browser and those platforms' own privacy policies.\n\n" +
@@ -651,7 +645,7 @@ namespace ChaimieLauncher
                     return
                         "柴米啟動器是純本機的桌面啟動器，沒有帳號系統、沒有遙測、沒有廣告，也不會追蹤你。\n\n" +
                         "一、我們不會收集什麼\n不會上傳、出售或分享你的遊戲紀錄、檔案、剪貼簿或瀏覽資料。\n\n" +
-                        "二、本地保存的內容\n只會在你的電腦上保存隱私政策同意狀態、介面語言與更新快取，位置是 %USERPROFILE%\\.chaimie-desktop；刪除該資料夾即可全部清除。\n\n" +
+                        "二、本地保存的內容\n只會在你的電腦上保存隱私政策同意狀態、介面語言，以及一個用於避免重複啟動的空鎖定檔，位置是 %USERPROFILE%\\.chaimie-desktop；刪除該資料夾即可全部清除。\n\n" +
                         "三、聯網說明\n軟體只在檢查更新時連線 GitHub。若電腦沒有 Java，啟動器會先徵求你的同意，再打開官方 Java 下載頁面；不會自動下載或安裝 Java。\n\n" +
                         "四、Java 執行環境\n安裝包不內建 Java 執行環境。你需要自行安裝 Java 17 或更新版本；若找不到或版本過舊，啟動器會說明需求，並在你同意後用瀏覽器打開 java.com 或 Eclipse Temurin 17 的下載頁。\n\n" +
                         "五、第三方連結\nDiscord、Steam、GitHub、YouTube、Twitch、X 等連結會交給瀏覽器處理，適用各平台自己的隱私政策。\n\n" +
@@ -663,7 +657,7 @@ namespace ChaimieLauncher
                 return
                     "柴米启动器是纯本机的桌面启动器，没有账号系统、没有遥测、没有广告，也不会追踪你。\n\n" +
                     "一、我们不会收集什么\n不会上传、出售或分享你的游戏记录、文件、剪贴板或浏览数据。\n\n" +
-                    "二、本地保存的内容\n只会在你的电脑上保存隐私政策同意状态、界面语言与更新缓存，位置是 %USERPROFILE%\\.chaimie-desktop；删除该文件夹即可全部清除。\n\n" +
+                    "二、本地保存的内容\n只会在你的电脑上保存隐私政策同意状态、界面语言，以及一个用于避免重复启动的空锁定文件，位置是 %USERPROFILE%\\.chaimie-desktop；删除该文件夹即可全部清除。\n\n" +
                     "三、联网说明\n软件只在检查更新时连接 GitHub。若电脑没有 Java，启动器会先征求你的同意，再打开官方 Java 下载页面；不会自动下载或安装 Java。\n\n" +
                     "四、Java 运行环境\n安装包不内置 Java 运行环境。你需要自行安装 Java 17 或更新版本；若找不到或版本过旧，启动器会说明需求，并在你同意后用浏览器打开 java.com 或 Eclipse Temurin 17 的下载页。\n\n" +
                     "五、第三方链接\nDiscord、Steam、GitHub、YouTube、Twitch、X 等链接会交给浏览器处理，适用各平台自己的隐私政策。\n\n" +

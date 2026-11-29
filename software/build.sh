@@ -9,6 +9,7 @@ javac -encoding UTF-8 -d build/classes \
   $(find src -name '*.java')
 
 cp -R src/resources/. build/classes/
+cp VERSION build/classes/version.txt
 
 jar --create --file build/ChaimieDesktop.jar \
   --main-class com.chaimie.desktop.ChaimieDesktopApp \

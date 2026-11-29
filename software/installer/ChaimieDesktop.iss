@@ -1,5 +1,7 @@
 #define MyAppName "Chaimie Launcher"
-#define MyAppVersion "2.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "0.0.0"
+#endif
 #define MyAppPublisher "Chaimie"
 #define MyAppExeName "ChaimieLauncher.exe"
 
