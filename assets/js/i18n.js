@@ -7,6 +7,7 @@
    ============================================================ */
 window.SITE_I18N = {
   "zh-Hant": {
+    "nav.software": "軟體",
     "preview.posts": "最新筆記",
     "preview.community": "社群入口",
     "card1.title": "歡迎來到柴米的遊戲角落",
@@ -26,6 +27,7 @@ window.SITE_I18N = {
     "nav.posts": "文章",
     "nav.community": "社区",
     "nav.about": "关于",
+    "nav.software": "软件",
     "nav.dev": "正在开发中",
     "footer.about": "关于与联系",
     "footer.desc": "游戏笔记与玩家社区。记录联机日常、沙盒与剧情游戏，欢迎一起玩。",
@@ -375,6 +377,7 @@ window.SITE_I18N = {
     "nav.posts": "Notes",
     "nav.community": "Community",
     "nav.about": "About",
+    "nav.software": "Software",
     "nav.dev": "In development",
     "footer.about": "About & contact",
     "footer.desc": "Game notes and a player community: co-op sessions, sandbox and story games. Come play.",

@@ -1,0 +1,134 @@
+/* Privacy gate for software / source downloads. */
+(function () {
+  "use strict";
+
+  var links = document.querySelectorAll("[data-download]");
+  if (!links.length) return;
+
+  var lang = (document.documentElement.lang || "zh-Hant").toLowerCase();
+  var copy = lang.indexOf("en") === 0
+    ? {
+        eyebrow: "PRIVACY FIRST",
+        title: "Read the Privacy Policy before downloading",
+        body: "The desktop app does not collect, upload, or sell your personal data. It only contacts GitHub when checking for updates. By downloading, you confirm that you have read and agree to the Privacy Policy.",
+        file: "File: ",
+        check: "I have read and agree to the Privacy Policy",
+        cancel: "Cancel",
+        confirm: "Agree and download",
+        policy: "Open the Privacy Policy"
+      }
+    : lang === "zh-hans"
+      ? {
+          eyebrow: "PRIVACY FIRST",
+          title: "下载前请阅读隐私政策",
+          body: "这个软件不会收集、上传或出售你的个人数据；只在检查更新时访问 GitHub。下载即表示你已阅读并同意《隐私政策》。",
+          file: "文件：",
+          check: "我已阅读并同意《隐私政策》",
+          cancel: "取消",
+          confirm: "同意并下载",
+          policy: "查看《隐私政策》"
+        }
+      : {
+          eyebrow: "PRIVACY FIRST",
+          title: "下載前請閱讀隱私政策",
+          body: "這個軟體不會收集、上傳或出售你的個人資料；只在檢查更新時連線 GitHub。下載即表示你已閱讀並同意《隱私政策》。",
+          file: "檔案：",
+          check: "我已閱讀並同意《隱私政策》",
+          cancel: "取消",
+          confirm: "同意並下載",
+          policy: "查看《隱私政策》"
+        };
+
+  var modal = document.createElement("div");
+  modal.className = "download-modal";
+  modal.hidden = true;
+  modal.innerHTML =
+    '<div class="download-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">' +
+      '<p class="download-modal__eyebrow"></p>' +
+      '<h2 id="download-modal-title"></h2>' +
+      '<p class="download-modal__body"></p>' +
+      '<p class="download-modal__file"></p>' +
+      '<label class="download-modal__check"><input type="checkbox"><span></span></label>' +
+      '<p><a class="download-modal__policy" target="_blank" rel="noopener"></a></p>' +
+      '<div class="download-modal__actions">' +
+        '<button type="button" class="btn btn--ghost" data-cancel></button>' +
+        '<button type="button" class="btn" data-confirm disabled></button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+
+  var eyebrow = modal.querySelector(".download-modal__eyebrow");
+  var title = modal.querySelector("h2");
+  var body = modal.querySelector(".download-modal__body");
+  var fileLine = modal.querySelector(".download-modal__file");
+  var checkbox = modal.querySelector('input[type="checkbox"]');
+  var checkLabel = modal.querySelector(".download-modal__check span");
+  var policy = modal.querySelector(".download-modal__policy");
+  var cancel = modal.querySelector("[data-cancel]");
+  var confirm = modal.querySelector("[data-confirm]");
+
+  eyebrow.textContent = copy.eyebrow;
+  title.textContent = copy.title;
+  body.textContent = copy.body;
+  checkLabel.textContent = copy.check;
+  cancel.textContent = copy.cancel;
+  confirm.textContent = copy.confirm;
+  policy.textContent = copy.policy;
+  policy.href = new URL("privacy.html", window.location.href).href;
+
+  var pendingUrl = "";
+  var lastFocus = null;
+
+  function close() {
+    modal.hidden = true;
+    checkbox.checked = false;
+    confirm.disabled = true;
+    pendingUrl = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  function open(url, fileName, trigger) {
+    pendingUrl = url;
+    lastFocus = trigger;
+    fileLine.textContent = copy.file + fileName;
+    checkbox.checked = false;
+    confirm.disabled = true;
+    modal.hidden = false;
+    window.setTimeout(function () { checkbox.focus(); }, 0);
+  }
+
+  links.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var url = link.getAttribute("data-download");
+      if (!url) return;
+      var fileName = url.split("/").pop() || url;
+      open(url, fileName, link);
+    });
+  });
+
+  checkbox.addEventListener("change", function () {
+    confirm.disabled = !checkbox.checked;
+  });
+
+  cancel.addEventListener("click", close);
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) close();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !modal.hidden) close();
+  });
+
+  confirm.addEventListener("click", function () {
+    if (!pendingUrl || !checkbox.checked) return;
+    var url = pendingUrl;
+    close();
+    var download = document.createElement("a");
+    download.href = url;
+    download.download = "";
+    document.body.appendChild(download);
+    download.click();
+    download.remove();
+  });
+})();

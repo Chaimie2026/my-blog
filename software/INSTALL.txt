@@ -1,0 +1,22 @@
+柴米 Chaimie · 桌面版 1.0.0
+
+需要 Java 17 或更新版本。
+
+Windows:
+  双击 run.bat
+
+macOS / Linux:
+  chmod +x run.sh
+  ./run.sh
+
+或者:
+  java -jar ChaimieDesktop.jar
+
+首次启动会先显示《隐私政策》，阅读并勾选同意后才能进入。
+软件启动时会检查 GitHub 上的新版本；发现更新后可下载新的 jar。
+
+隐私政策：
+https://chaimie2026.github.io/my-blog/privacy.html
+
+项目地址：
+https://github.com/Chaimie2026/my-blog

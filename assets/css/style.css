@@ -2025,3 +2025,169 @@ button {
     line-height: 1.7;
   }
 }
+
+/* ---------- 软件下载与隐私确认 ---------- */
+.downloads {
+  margin-top: 56px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.download-card__tag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.download-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--text);
+}
+
+.download-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.download-card__meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.download-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.download-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.download-note a {
+  color: var(--accent);
+}
+
+.download-modal[hidden] {
+  display: none;
+}
+
+.download-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5, 7, 10, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.download-modal__dialog {
+  width: min(540px, 100%);
+  padding: 28px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.download-modal__eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.download-modal h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+.download-modal p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.download-modal__check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 18px 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.download-modal__check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.download-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.download-modal__file {
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.download-modal a {
+  color: var(--accent);
+}
+
+.download-modal .btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .download-modal {
+    padding: 14px;
+  }
+  .download-modal__dialog {
+    padding: 22px;
+  }
+  .download-modal__actions {
+    justify-content: stretch;
+  }
+  .download-modal__actions .btn {
+    flex: 1;
+  }
+}
