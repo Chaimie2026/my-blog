@@ -89,61 +89,50 @@
         <h2 data-i18n="contact.title">找到我</h2>
         <p data-i18n="contact.desc">
           想一起玩、想聊遊戲，或只是想潛水看看，都可以從下面進來。
-          Discord 適合即時聊天，Steam 群組看動態和加好友，GitHub 放著專案與原始碼；寫信也完全歡迎。
+          Discord 適合即時聊天，Steam 群組適合看動態和加好友；寫信也完全歡迎。
         </p>
 
-        <div class="mail-list contact-cards">
-          <a class="mail-link" href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">
-            <span class="mail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.3 4.5A19 19 0 0 0 15.6 3l-.3.6a14 14 0 0 1 4.1 1.4 13.4 13.4 0 0 0-11-.3c-.3.1-.6.2-.9.3A14 14 0 0 1 8.7 3.6L8.4 3a19 19 0 0 0-4.7 1.5C1.1 8.2.4 11.8.7 15.3a19 19 0 0 0 5.8 3l.7-1.2c-.8-.3-1.6-.7-2.3-1.2l.6-.5a13.6 13.6 0 0 0 11.1 0l.6.5c-.7.5-1.5.9-2.3 1.2l.7 1.2a19 19 0 0 0 5.8-3c.4-4-.8-7.6-3.1-10.8ZM8.5 13.9c-1.1 0-2-1-2-2.3 0-1.2.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.3-2 2.3Zm7 0c-1.1 0-2-1-2-2.3 0-1.2.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.3-2 2.3Z"></path>
-              </svg>
-            </span>
-            <span>
-              <strong data-i18n="contact.discord">Discord 社群</strong>
-              <span class="mail-hint">加入即時聊天</span>
-            </span>
-            <span class="mail-link__arrow" aria-hidden="true">↗</span>
+        <div class="contact-actions">
+          <a class="social-btn social-btn--discord" href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.3 4.5A19 19 0 0 0 15.6 3l-.3.6a14 14 0 0 1 4.1 1.4 13.4 13.4 0 0 0-11-.3c-.3.1-.6.2-.9.3A14 14 0 0 1 8.7 3.6L8.4 3a19 19 0 0 0-4.7 1.5C1.1 8.2.4 11.8.7 15.3a19 19 0 0 0 5.8 3l.7-1.2c-.8-.3-1.6-.7-2.3-1.2l.6-.5a13.6 13.6 0 0 0 11.1 0l.6.5c-.7.5-1.5.9-2.3 1.2l.7 1.2a19 19 0 0 0 5.8-3c.4-4-.8-7.6-3.1-10.8ZM8.5 13.9c-1.1 0-2-1-2-2.3 0-1.2.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.3-2 2.3Zm7 0c-1.1 0-2-1-2-2.3 0-1.2.9-2.3 2-2.3s2 1 2 2.3c0 1.3-.9 2.3-2 2.3Z"></path>
+            </svg>
+            <span data-i18n="contact.discord">Discord 社群</span>
           </a>
-          <a class="mail-link" href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">
-            <span class="mail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1.5a10.5 10.5 0 0 0-10.5 10.2l5.6 2.3a2.9 2.9 0 0 1 1.6-.5h.2l2.5-3.6v-.1a3.9 3.9 0 1 1 3.9 3.9h-.1l-3.5 2.5v.2a2.9 2.9 0 0 1-5.8.1L1.9 15a10.5 10.5 0 1 0 10.1-13.5Zm-4.6 15.9-1.3-.5a2.2 2.2 0 0 0 4-1.9 2.2 2.2 0 0 0-2.8-1.2l1.4.6a1.6 1.6 0 0 1-1.3 2.9Zm8.9-6.9a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Zm0-.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z"></path>
-              </svg>
-            </span>
-            <span>
-              <strong data-i18n="contact.steam">Steam 群組</strong>
-              <span class="mail-hint">看動態、加好友</span>
-            </span>
-            <span class="mail-link__arrow" aria-hidden="true">↗</span>
+          <a class="social-btn social-btn--steam" href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5a10.5 10.5 0 0 0-10.5 10.2l5.6 2.3a2.9 2.9 0 0 1 1.6-.5h.2l2.5-3.6v-.1a3.9 3.9 0 1 1 3.9 3.9h-.1l-3.5 2.5v.2a2.9 2.9 0 0 1-5.8.1L1.9 15a10.5 10.5 0 1 0 10.1-13.5Zm-4.6 15.9-1.3-.5a2.2 2.2 0 0 0 4-1.9 2.2 2.2 0 0 0-2.8-1.2l1.4.6a1.6 1.6 0 0 1-1.3 2.9Zm8.9-6.9a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Zm0-.8a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z"></path>
+            </svg>
+            <span data-i18n="contact.steam">Steam 群組</span>
           </a>
-          <a class="mail-link" href="https://github.com/Chaimie2026" target="_blank" rel="noopener">
-            <span class="mail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.2 10.2 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"></path>
-              </svg>
-            </span>
-            <span>
-              <strong>GitHub</strong>
-              <span class="mail-hint">專案與原始碼</span>
-            </span>
-            <span class="mail-link__arrow" aria-hidden="true">↗</span>
+          <a class="social-btn social-btn--github" href="https://github.com/Chaimie2026" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.2 10.2 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"></path>
+            </svg>
+            <span>GitHub</span>
           </a>
-          <button class="mail-link" type="button" data-copy-mail="1121370697">
-            <span class="mail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="8" r="3.2"></circle>
-                <path d="M2.8 19.2a6.2 6.2 0 0 1 12.4 0"></path>
-                <path d="M16.2 5.6a3 3 0 0 1 0 5.9"></path>
-                <path d="M17.6 13.8a5.6 5.6 0 0 1 3.6 5.4"></path>
-              </svg>
-            </span>
-            <span>
-              <strong data-i18n="contact.qqgroup">QQ 群</strong>
-              <span class="mail-addr">1121370697</span>
-            </span>
-            <span class="mail-link__state" data-i18n="contact.copied">已複製</span>
-          </button>
+          <a class="social-btn social-btn--youtube" href="https://www.youtube.com/channel/UClqbXr4DYwYwYUkMYdD741g" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#fff"></rect>
+              <path d="M10 9.2v5.6l4.9-2.8L10 9.2Z" fill="#ff0033"></path>
+            </svg>
+            <span>YouTube</span>
+          </a>
+          <a class="social-btn social-btn--twitch" href="https://www.twitch.tv/chaimie2026" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.3 2.6 2.6 6.5v12h4.8v3.1h2.7l3.1-3.1h3.9l4.3-4.2V2.6H4.3Zm15 10.4-2.7 2.6h-4.2l-2.7 2.6v-2.6H5.4V4.4h13.9v8.6ZM10.6 7.3h1.9v5.3h-1.9V7.3Zm5.1 0h1.9v5.3h-1.9V7.3Z"></path>
+            </svg>
+            <span>Twitch</span>
+          </a>
+          <a class="social-btn social-btn--x" href="https://x.com/Chaimie2026" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.53 3h3.2l-7 8 8.24 10.9h-6.45l-4.53-5.93-5.18 5.93H2.6l7.49-8.56L2.23 3h6.6l4.1 5.42L17.53 3Zm-1.12 16.06h1.77L7.67 4.85H5.77l10.64 14.21Z"></path>
+            </svg>
+            <span>X</span>
+          </a>
+        </div>
+
+        <div class="mail-list">
           <button class="mail-link" type="button" data-copy-mail="2727489585@qq.com">
             <span class="mail-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -167,6 +156,21 @@
             <span>
               <strong data-i18n="contact.outlook">Outlook 信箱</strong>
               <span class="mail-addr">cn_site811@outlook.com</span>
+            </span>
+            <span class="mail-link__state" data-i18n="contact.copied">已複製</span>
+          </button>
+          <button class="mail-link" type="button" data-copy-mail="1121370697">
+            <span class="mail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3.2"></circle>
+                <path d="M2.8 19.2a6.2 6.2 0 0 1 12.4 0"></path>
+                <path d="M16.2 5.6a3 3 0 0 1 0 5.9"></path>
+                <path d="M17.6 13.8a5.6 5.6 0 0 1 3.6 5.4"></path>
+              </svg>
+            </span>
+            <span>
+              <strong data-i18n="contact.qqgroup">QQ 群</strong>
+              <span class="mail-addr">1121370697</span>
             </span>
             <span class="mail-link__state" data-i18n="contact.copied">已複製</span>
           </button>
