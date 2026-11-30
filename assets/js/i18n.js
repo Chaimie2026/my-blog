@@ -141,7 +141,6 @@ window.SITE_I18N = {
     /* ---------- 关于页 ---------- */
     "about.eyebrow": "About",
     "about.title": "只玩，不做。<br />但玩得很认真。",
-    "about.lead": "我是柴米（Chaimie），一名学生。游戏对我来说是放松，不是工作——我不会做游戏，只会玩，而且玩得挺开心。",
     "about.who.title": "关于我",
     "about.who.p1": "学生一枚，课业之外的时间大多交给了游戏。比起钻研技术，我更享受「发现」的过程：找到一张好玩的地图、一个离谱的模组，或者朋友随手丢过来的一款小品。",
     "about.who.p2": "语音里我话不多，通常只在好笑的时候冒一句。如果你在群里看到我一直安静，那不是不想理你，只是我在专心玩——或专心笑。",
@@ -491,7 +490,6 @@ window.SITE_I18N = {
     /* ---------- About ---------- */
     "about.eyebrow": "About",
     "about.title": "I only play.<br />But I play seriously.",
-    "about.lead": "I'm Chaimie, a student. Games are how I relax, not my job — I don't make games, I just play them, and I have a good time doing it.",
     "about.who.title": "About me",
     "about.who.p1": "A student, and most of my free time goes to games. More than digging into mechanics, I enjoy discovering things: a fun map, an absurd mod, or a small game a friend drops in chat.",
     "about.who.p2": "I'm quiet on voice chat — I usually only speak up when something is funny. So if I sit silently in a channel, it isn't that I'm ignoring you; I'm just focused, or laughing.",
