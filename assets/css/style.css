@@ -1533,6 +1533,12 @@ button {
   margin-top: 22px;
 }
 
+.social-btn__meta {
+  font-size: 0.78rem;
+  opacity: 0.72;
+  letter-spacing: 0.01em;
+}
+
 .mail-link__arrow {
   margin-left: auto;
   color: var(--muted);

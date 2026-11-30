@@ -501,8 +501,6 @@ public class ChaimieDesktopApp extends JFrame {
         mail.setAlignmentX(Component.LEFT_ALIGNMENT);
         mail.setMaximumSize(new Dimension(Integer.MAX_VALUE, 260));
         mail.add(Ui.label(i18n.t("community.mail.title"), Ui.HEADING_SMALL, Ui.TEXT));
-        mail.add(Box.createVerticalStrut(4));
-        mail.add(Ui.label(i18n.t("action.copy"), Ui.SANS_SMALL, Ui.MUTED));
         mail.add(Box.createVerticalStrut(10));
         mail.add(copyRow(i18n.t("community.qq"), "2727489585@qq.com"));
         mail.add(Box.createVerticalStrut(8));
@@ -525,7 +523,7 @@ public class ChaimieDesktopApp extends JFrame {
     }
 
     private JButton copyRow(String label, String value) {
-        JButton button = Ui.ghostButton(label + " · " + i18n.t("action.copy"), () -> {
+        JButton button = Ui.ghostButton(label + " · " + value, () -> {
             Ui.copy(value);
             setStatus(i18n.t("status.copiedSimple"));
         });

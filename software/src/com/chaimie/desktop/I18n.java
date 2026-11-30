@@ -115,11 +115,6 @@ public final class I18n {
         put("lang.hans", "简体中文");
         put("lang.en", "English");
         put("action.github", "GitHub");
-        put("action.copy", switch (lang) {
-            case ZH_HANS -> "点击复制";
-            case EN -> "Click to copy";
-            default -> "點擊複製";
-        });
         put("status.java", switch (lang) {
             case ZH_HANS -> "Java {0} · 未内置运行环境";
             case EN -> "Java {0} · no bundled runtime";
