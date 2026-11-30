@@ -490,9 +490,9 @@ public class ChaimieDesktopApp extends JFrame {
         Ui.Card socials = Ui.card(new GridLayout(1, 3, 12, 12));
         socials.setAlignmentX(Component.LEFT_ALIGNMENT);
         socials.setMaximumSize(new Dimension(Integer.MAX_VALUE, 92));
-        socials.add(socialButton(i18n.t("community.discord"), DISCORD));
-        socials.add(socialButton(i18n.t("community.steam"), STEAM));
-        socials.add(socialButton(i18n.t("community.github"), GITHUB));
+        socials.add(socialButton(i18n.t("community.discord"), DISCORD, "discord", new Color(0x5865F2)));
+        socials.add(socialButton(i18n.t("community.steam"), STEAM, "steam", new Color(0x66C0F4)));
+        socials.add(socialButton(i18n.t("community.github"), GITHUB, "github", new Color(0xE8ECF3)));
         content.add(socials);
         content.add(Box.createVerticalStrut(20));
 
@@ -502,11 +502,11 @@ public class ChaimieDesktopApp extends JFrame {
         mail.setMaximumSize(new Dimension(Integer.MAX_VALUE, 260));
         mail.add(Ui.label(i18n.t("community.mail.title"), Ui.HEADING_SMALL, Ui.TEXT));
         mail.add(Box.createVerticalStrut(10));
-        mail.add(copyRow(i18n.t("community.qq"), "2727489585@qq.com"));
+        mail.add(copyRow(i18n.t("community.qq"), "2727489585@qq.com", "qq", new Color(0x12B7F5)));
         mail.add(Box.createVerticalStrut(8));
-        mail.add(copyRow(i18n.t("community.outlook"), "cn_site811@outlook.com"));
+        mail.add(copyRow(i18n.t("community.outlook"), "cn_site811@outlook.com", "microsoft", new Color(0x0078D4)));
         mail.add(Box.createVerticalStrut(8));
-        mail.add(copyRow(i18n.t("community.qqgroup"), "1121370697"));
+        mail.add(copyRow(i18n.t("community.qqgroup"), "1121370697", "users", Ui.TEXT_SOFT));
         content.add(mail);
         content.add(Box.createVerticalStrut(16));
         JPanel extra = Ui.row(10);
@@ -516,17 +516,21 @@ public class ChaimieDesktopApp extends JFrame {
         return scrollPage(content);
     }
 
-    private JButton socialButton(String text, String url) {
+    private JButton socialButton(String text, String url, String icon, Color color) {
         JButton button = Ui.ghostButton(text + "  ↗", () -> Ui.openUri(url));
+        button.setIcon(Ui.icon(icon, 18, color));
+        button.setIconTextGap(9);
         button.setFont(Ui.SANS);
         return button;
     }
 
-    private JButton copyRow(String label, String value) {
+    private JButton copyRow(String label, String value, String icon, Color color) {
         JButton button = Ui.ghostButton(label + " · " + value, () -> {
             Ui.copy(value);
             setStatus(i18n.t("status.copiedSimple"));
         });
+        button.setIcon(Ui.icon(icon, 16, color));
+        button.setIconTextGap(9);
         button.setFont(Ui.SANS_SMALL);
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
         button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));

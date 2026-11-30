@@ -167,6 +167,83 @@ public final class Ui {
         return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
+    private static Font brandsFont;
+    private static Font solidFont;
+    private static boolean fontsLoaded;
+
+    private static void loadIconFonts() {
+        if (fontsLoaded) return;
+        fontsLoaded = true;
+        try (InputStream in = Ui.class.getResourceAsStream("/fonts/fa-brands-400.ttf")) {
+            if (in != null) brandsFont = Font.createFont(Font.TRUETYPE_FONT, in);
+        } catch (Exception ignored) {
+        }
+        try (InputStream in = Ui.class.getResourceAsStream("/fonts/fa-solid-900.ttf")) {
+            if (in != null) solidFont = Font.createFont(Font.TRUETYPE_FONT, in);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Brand mark rendered from the bundled Font Awesome fonts: discord, steam, github, qq, microsoft, users. */
+    public static ImageIcon icon(String name, int size, Color color) {
+        loadIconFonts();
+        Font font;
+        int codePoint;
+        switch (name) {
+            case "discord" -> {
+                font = brandsFont;
+                codePoint = 0xF392;
+            }
+            case "steam" -> {
+                font = brandsFont;
+                codePoint = 0xF1B6;
+            }
+            case "github" -> {
+                font = brandsFont;
+                codePoint = 0xF09B;
+            }
+            case "qq" -> {
+                font = brandsFont;
+                codePoint = 0xF1D6;
+            }
+            case "microsoft" -> {
+                font = brandsFont;
+                codePoint = 0xF3CA;
+            }
+            case "users" -> {
+                font = solidFont;
+                codePoint = 0xF0C0;
+            }
+            default -> {
+                font = null;
+                codePoint = 0;
+            }
+        }
+
+        BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = image.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2.setColor(color);
+        if (font != null) {
+            g2.setFont(font.deriveFont((float) size * 0.94f));
+            String glyph = new String(Character.toChars(codePoint));
+            FontMetrics metrics = g2.getFontMetrics();
+            int x = (size - metrics.stringWidth(glyph)) / 2;
+            int y = (size - metrics.getHeight()) / 2 + metrics.getAscent();
+            g2.drawString(glyph, x, y);
+        } else {
+            g2.setFont(SANS_BOLD.deriveFont((float) size * 0.7f));
+            String initial = name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase();
+            FontMetrics metrics = g2.getFontMetrics();
+            int x = (size - metrics.stringWidth(initial)) / 2;
+            int y = (size - metrics.getHeight()) / 2 + metrics.getAscent();
+            g2.drawString(initial, x, y);
+        }
+        g2.dispose();
+        return new ImageIcon(image);
+    }
+
     public static Image brandIcon(int size) {
         try (InputStream in = Ui.class.getResourceAsStream("/icon.png")) {
             if (in != null) {
