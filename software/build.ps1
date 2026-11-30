@@ -98,18 +98,41 @@ namespace ChaimieLauncher
 }
 
 if ($Installer) {
-    $iscc = $env:INNO_SETUP
-    if (-not $iscc) { $iscc = Join-Path $env:TEMP 'innosetup\ISCC.exe' }
-    if (-not (Test-Path $iscc)) { $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' }
-    if (-not (Test-Path $iscc)) {
-        throw 'Inno Setup ISCC.exe not found. Install Inno Setup or set INNO_SETUP.'
-    }
     $infoSource = Join-Path $root 'installer\JAVA-REQUIREMENT.txt'
     $infoTarget = Join-Path $package 'JAVA-REQUIREMENT.txt'
     $text = Get-Content -Raw -Encoding UTF8 $infoSource
     [System.IO.File]::WriteAllText($infoTarget, $text, (New-Object System.Text.UTF8Encoding($true)))
-    & $iscc "/DMyAppVersion=$version" (Join-Path $root 'installer\ChaimieDesktop.iss')
-    if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
+
+    $common = Join-Path $root 'installer\SetupCommon.cs'
+    & $csc /nologo /target:winexe /platform:anycpu /optimize+ `
+        "/win32icon:$(Join-Path $build 'icon.ico')" `
+        "/out:$(Join-Path $package 'Uninstall.exe')" `
+        /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:Microsoft.CSharp.dll `
+        /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+        $common (Join-Path $root 'installer\ChaimieUninstall.cs') `
+        (Join-Path $build 'LauncherVersion.cs')
+    if ($LASTEXITCODE -ne 0) { throw 'uninstaller compile failed' }
+    Write-Host 'Built uninstaller'
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $payload = Join-Path $build 'payload.zip'
+    if (Test-Path $payload) { Remove-Item $payload -Force }
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($package, $payload)
+
+    $setupDir = Join-Path $build 'installer'
+    New-Item -ItemType Directory -Force -Path $setupDir | Out-Null
+    Get-ChildItem $setupDir -File | Remove-Item -Force
+    $setup = Join-Path $setupDir "ChaimieDesktop-Setup-$version.exe"
+    & $csc /nologo /target:winexe /platform:anycpu /optimize+ `
+        "/win32icon:$(Join-Path $build 'icon.ico')" `
+        "/out:$setup" `
+        "/resource:$payload,payload.zip" `
+        /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:Microsoft.CSharp.dll `
+        /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+        $common (Join-Path $root 'installer\ChaimieSetup.cs') `
+        (Join-Path $build 'LauncherVersion.cs')
+    if ($LASTEXITCODE -ne 0) { throw 'installer compile failed' }
+    Write-Host "Built $setup"
 }
 
 Write-Host 'Done.'

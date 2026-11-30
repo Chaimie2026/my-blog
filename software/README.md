@@ -27,7 +27,7 @@ Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連�
 
 ## Windows 建置
 
-需要 JDK 17 或更新版本；建置安装程式还需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。
+需要 JDK 17 或更新版本。安装程序与卸载程序是自绘的 C# WinForms 程序，直接由 `csc.exe` 编译，不再依赖 Inno Setup。
 
 ```powershell
 # 只建 jar 与启动器
@@ -44,7 +44,10 @@ Java 17 + Swing 寫的 PCL 風格桌面啟動器。網站的文章、社群連�
 
 - `build/ChaimieDesktop.jar`
 - `build/package/ChaimieLauncher.exe`
+- `build/package/Uninstall.exe`
 - `build/installer/ChaimieDesktop-Setup-<version>.exe`
+
+安装包内嵌 `payload.zip`，安装时解压到用户选择的目录，并写入开始菜单快捷方式与 `HKCU` 卸载注册表项。静默用法：`ChaimieDesktop-Setup-<version>.exe /S /D=<目录>`；卸载器支持 `/S`。
 
 ## macOS / Linux
 
@@ -68,7 +71,11 @@ software/
 │   └── Updater.java             GitHub 版本檢查
 ├── src/resources/content/       打包的筆記與隱私政策
 ├── launcher/ChaimieLauncher.cs  偵測並自動準備 Java 的 Windows 啟動器
-├── installer/                   Inno Setup 腳本與 Java 說明
+├── installer/
+│   ├── SetupCommon.cs           自繪安裝介面共用元件
+│   ├── ChaimieSetup.cs          安裝程式（選目錄、進度、完成頁）
+│   ├── ChaimieUninstall.cs      卸載程式（清理快捷方式與註冊表）
+│   └── JAVA-REQUIREMENT.txt     Java 說明
 ├── make-icon.ps1                產生 PNG / ICO 圖示
 ├── make-runtime.ps1             jlink 裁剪 Java 17 執行環境
 ├── build.ps1

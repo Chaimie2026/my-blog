@@ -222,7 +222,6 @@ public final class I18n {
         put("community.qqgroup", "QQ 群");
         put("about.eyebrow", "ABOUT");
         put("about.title", "只玩，不做。<br>但玩得很認真。");
-        put("about.lead", "我是柴米（Chaimie），一名學生。遊戲對我來說是放鬆，不是工作——我不會做遊戲，只會玩，而且玩得挺開心。");
         put("about.who.title", "關於我");
         put("about.who.p1", "學生一枚，課業之外的時間大多交給了遊戲。比起鑽研技術，我更享受「發現」的過程：找到一張好玩的地圖、一個離譜的模組，或是朋友隨手丟過來的一款小品。");
         put("about.who.p2", "語音裡我話不多，通常只在好笑的時候冒一句。如果你在群組裡看到我一直安靜，那不是不想理你，只是我在專心玩——或專心笑。");
@@ -233,6 +232,8 @@ public final class I18n {
         put("about.app.body", "這是一個 PCL 風格的桌面啟動器：網站的內容已經打包進安裝包，啟動後不需要網路也能閱讀筆記。介面使用 Java 17 + Swing，安裝包不內建 Java 執行環境。");
         put("about.app.java", "需要 Java 17 或更新版本。啟動器會自動偵測；找不到時會先顯示隱私政策，同意後自動從 GitHub 下載精簡執行環境並解壓使用。");
         put("about.app.offline", "兩篇筆記與隱私政策隨安裝包提供，離線可讀。");
+        put("about.changelog.title", "更新說明");
+        put("about.changelog.body", "• 全新 PCL 風格視窗：自繪標題列、側邊導覽與啟動畫面\n• 首頁、筆記、社群、關於與隱私政策，支援繁體中文／简体中文／English 並記住選擇\n• 筆記與隱私政策隨包提供，離線可讀\n• 安裝包不內建 Java；缺少時同意隱私政策後自動下載精簡執行環境\n• 啟動器自行查詢版本清單並下載更新，你只需決定更新或不更新\n• 取消下載 Java 時，自動清除已安裝的啟動器檔案\n• 新增自繪安裝與卸載介面，卸載會清理快捷方式與註冊表\n• 修正重複啟動與反覆彈窗");
         put("about.tech", "技術");
         put("about.version", "版本");
         put("about.source.title", "原始碼");
@@ -257,7 +258,9 @@ public final class I18n {
         put("update.latestTitle", "檢查更新");
         put("update.errorTitle", "檢查更新失敗");
         put("update.latestBody", "目前是最新版本 v{0}。");
-        put("update.body", "發現新版本 v{0}。\n\n{1}\n\n是否打開下載頁面？");
+        put("update.body", "發現新版本 v{0}。\n\n{1}\n\n是否現在下載並安裝？");
+        put("update.downloadTitle", "正在下載更新");
+        put("update.downloadBody", "正在下載 v{0}，完成後會自動開啟安裝程式。");
         put("update.errorBody", "無法檢查更新：\n{0}");
         put("update.open", "打開下載頁面");
 
@@ -333,7 +336,6 @@ public final class I18n {
         put("community.qqgroup", "QQ 群");
         put("about.eyebrow", "ABOUT");
         put("about.title", "只玩，不做。<br>但玩得很认真。");
-        put("about.lead", "我是柴米（Chaimie），一名学生。游戏对我来说是放松，不是工作——我不会做游戏，只会玩，而且玩得挺开心。");
         put("about.who.title", "关于我");
         put("about.who.p1", "学生一枚，课业之外的时间大多交给了游戏。比起钻研技术，我更享受「发现」的过程：找到一张好玩的地图、一个离谱的模组，或是朋友随手丢过来的一款小品。");
         put("about.who.p2", "语音里我话不多，通常只在好笑的时候冒一句。如果你在群里看到我一直安静，那不是不想理你，只是我在专心玩——或专心笑。");
@@ -344,6 +346,8 @@ public final class I18n {
         put("about.app.body", "这是一个 PCL 风格的桌面启动器：网站的内容已经打包进安装包，启动后不需要网络也能阅读笔记。界面使用 Java 17 + Swing，安装包不内置 Java 运行环境。");
         put("about.app.java", "需要 Java 17 或更新版本。启动器会自动检测；找不到时会先显示隐私政策，同意后自动从 GitHub 下载精简运行环境并解压使用。");
         put("about.app.offline", "两篇笔记与隐私政策随安装包提供，离线可读。");
+        put("about.changelog.title", "更新说明");
+        put("about.changelog.body", "• 全新 PCL 风格窗口：自绘标题栏、侧边导航与启动画面\n• 首页、笔记、社区、关于与隐私政策，支持繁體中文／简体中文／English 并记住选择\n• 笔记与隐私政策随包提供，离线可读\n• 安装包不内置 Java；缺少时同意隐私政策后自动下载精简运行环境\n• 启动器自行查询版本清单并下载更新，你只需决定更新或不更新\n• 取消下载 Java 时，自动清除已安装的启动器文件\n• 新增自绘安装与卸载界面，卸载会清理快捷方式和注册表\n• 修复重复启动与反复弹窗");
         put("about.tech", "技术");
         put("about.version", "版本");
         put("about.source.title", "源代码");
@@ -368,7 +372,9 @@ public final class I18n {
         put("update.latestTitle", "检查更新");
         put("update.errorTitle", "检查更新失败");
         put("update.latestBody", "当前是最新版本 v{0}。");
-        put("update.body", "发现新版本 v{0}。\n\n{1}\n\n是否打开下载页面？");
+        put("update.body", "发现新版本 v{0}。\n\n{1}\n\n是否现在下载并安装？");
+        put("update.downloadTitle", "正在下载更新");
+        put("update.downloadBody", "正在下载 v{0}，完成后会自动打开安装程序。");
         put("update.errorBody", "无法检查更新：\n{0}");
         put("update.open", "打开下载页面");
 
@@ -444,7 +450,6 @@ public final class I18n {
         put("community.qqgroup", "QQ group");
         put("about.eyebrow", "ABOUT");
         put("about.title", "I only play.<br>But I play seriously.");
-        put("about.lead", "I'm Chaimie, a student. Games are how I relax, not my job — I don't make games, I just play them, and I have a good time doing it.");
         put("about.who.title", "About me");
         put("about.who.p1", "A student, and most of my free time goes to games. More than digging into mechanics, I enjoy discovering things: a fun map, an absurd mod, or a small game a friend drops in chat.");
         put("about.who.p2", "I'm quiet on voice chat — I usually only speak up when something is funny. So if I sit silently in a channel, it isn't that I'm ignoring you; I'm just focused, or laughing.");
@@ -455,6 +460,8 @@ public final class I18n {
         put("about.app.body", "A PCL-style desktop launcher: the site content ships inside the installer, so notes stay readable offline. Built with Java 17 and Swing. The installer does not bundle a Java runtime.");
         put("about.app.java", "Java 17 or newer is required. The launcher detects it automatically; if it is missing, the privacy policy is shown first, and after you agree it downloads a trimmed runtime from GitHub and uses it.");
         put("about.app.offline", "Both notes and the privacy policy are included and readable offline.");
+        put("about.changelog.title", "What's new");
+        put("about.changelog.body", "• New PCL-style window with a custom title bar, side navigation and splash screen\n• Home, notes, community, about and privacy policy in Traditional Chinese, Simplified Chinese and English, with your choice remembered\n• Notes and privacy policy ship with the app and stay readable offline\n• The installer does not bundle Java; after you accept the privacy policy, a trimmed runtime is downloaded automatically when needed\n• The launcher checks the version manifest and downloads updates itself; you only decide whether to update\n• Cancelling the Java download removes the installed launcher files automatically\n• New custom installer and uninstaller; uninstalling removes shortcuts and registry entries\n• Fixed duplicate launches and repeated pop-ups");
         put("about.tech", "Tech");
         put("about.version", "Version");
         put("about.source.title", "Source");
@@ -479,7 +486,9 @@ public final class I18n {
         put("update.latestTitle", "Check for updates");
         put("update.errorTitle", "Update check failed");
         put("update.latestBody", "You're already on the latest version, v{0}.");
-        put("update.body", "Version v{0} is available.\n\n{1}\n\nOpen the download page?");
+        put("update.body", "Version v{0} is available.\n\n{1}\n\nDownload and install it now?");
+        put("update.downloadTitle", "Downloading update");
+        put("update.downloadBody", "Downloading v{0}; the installer will open automatically when it finishes.");
         put("update.errorBody", "Could not check for updates:\n{0}");
         put("update.open", "Open download page");
 

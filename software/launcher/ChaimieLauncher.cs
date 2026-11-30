@@ -105,6 +105,12 @@ namespace ChaimieLauncher
                     return true;
                 }
 
+                if (result == DialogResult.Cancel)
+                {
+                    CleanupInstalledFiles();
+                    return false;
+                }
+
                 if (result == DialogResult.Abort)
                 {
                     bool chinese = IsChinese();
@@ -132,6 +138,66 @@ namespace ChaimieLauncher
         private static string LocalRuntimeHome()
         {
             return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime", "jre-17");
+        }
+
+        private static void CleanupInstalledFiles()
+        {
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory
+                .TrimEnd(Path.DirectorySeparatorChar);
+            if (!File.Exists(Path.Combine(baseDir, ".chaimie-install")))
+            {
+                return;
+            }
+
+            DeleteShortcut(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+                "Programs", "Chaimie Launcher.lnk"));
+            DeleteShortcut(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                "Chaimie Launcher.lnk"));
+
+            DeleteRegistryKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\ChaimieLauncher");
+            DeleteRegistryKey(@"Software\Chaimie");
+            DeleteRegistryKey(@"Software\Microsoft\Windows\CurrentVersion\App Paths\ChaimieLauncher.exe");
+
+            try
+            {
+                ProcessStartInfo info = new ProcessStartInfo("cmd.exe",
+                    "/c ping 127.0.0.1 -n 4 >nul & rmdir /s /q \"" + baseDir + "\"");
+                info.CreateNoWindow = true;
+                info.UseShellExecute = false;
+                info.WindowStyle = ProcessWindowStyle.Hidden;
+                Process.Start(info);
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private static void DeleteShortcut(string path)
+        {
+            try
+            {
+                if (File.Exists(path))
+                {
+                    File.SetAttributes(path, FileAttributes.Normal);
+                    File.Delete(path);
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private static void DeleteRegistryKey(string path)
+        {
+            try
+            {
+                Registry.CurrentUser.DeleteSubKeyTree(path, false);
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private static bool IsLauncherRunning()

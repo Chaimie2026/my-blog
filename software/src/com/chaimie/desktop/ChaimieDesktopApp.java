@@ -547,8 +547,6 @@ public class ChaimieDesktopApp extends JFrame {
         content.add(Box.createVerticalStrut(6));
         content.add(Ui.textBlock(i18n.t("about.title").replace("<br>", "\n"),
                 Ui.HEADING, Ui.TEXT, 2, 700));
-        content.add(Box.createVerticalStrut(8));
-        content.add(Ui.textBlock(i18n.t("about.lead"), Ui.SANS, Ui.MUTED, 2, 700));
         content.add(Box.createVerticalStrut(22));
 
         JPanel profile = new JPanel(new GridLayout(1, 2, 16, 0));
@@ -562,7 +560,23 @@ public class ChaimieDesktopApp extends JFrame {
         content.add(profile);
         content.add(Box.createVerticalStrut(20));
         content.add(buildLauncherCard());
+        content.add(Box.createVerticalStrut(16));
+        content.add(buildChangelogCard());
         return scrollPage(content);
+    }
+
+    private JPanel buildChangelogCard() {
+        Ui.Card card = Ui.card(null);
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setAlignmentX(Component.LEFT_ALIGNMENT);
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, 320));
+
+        card.add(Ui.label(i18n.t("about.changelog.title"), Ui.HEADING_SMALL, Ui.TEXT));
+        card.add(Box.createVerticalStrut(4));
+        card.add(Ui.label("v" + VERSION, Ui.SANS_SMALL, Ui.ACCENT));
+        card.add(Box.createVerticalStrut(8));
+        card.add(Ui.textBlock(i18n.t("about.changelog.body"), Ui.SANS_SMALL, Ui.TEXT_SOFT, 8, 700));
+        return card;
     }
 
     private JPanel proseCard(String title, String first, String second) {
@@ -758,7 +772,7 @@ public class ChaimieDesktopApp extends JFrame {
                             i18n.t("update.title"), JOptionPane.YES_NO_OPTION,
                             JOptionPane.INFORMATION_MESSAGE);
                     if (choice == JOptionPane.YES_OPTION) {
-                        Ui.openUri(info.url().isEmpty() ? INSTALLER : info.url());
+                        downloadUpdate(info);
                     }
                 } catch (Exception ex) {
                     setStatus(i18n.t("status.failed"));
@@ -770,6 +784,63 @@ public class ChaimieDesktopApp extends JFrame {
                 }
             }
         }.execute();
+    }
+
+    private void downloadUpdate(Updater.UpdateInfo info) {
+        JDialog dialog = new JDialog(this, i18n.t("update.downloadTitle"), true);
+        dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+
+        JPanel panel = new JPanel(new BorderLayout(0, 12));
+        panel.setBorder(new EmptyBorder(18, 20, 18, 20));
+        panel.setBackground(Ui.BG);
+
+        JLabel label = new JLabel(i18n.format("update.downloadBody", info.version()));
+        label.setForeground(Ui.TEXT);
+        label.setFont(Ui.SANS);
+
+        JProgressBar bar = new JProgressBar(0, 100);
+        bar.setStringPainted(true);
+        bar.setBackground(Ui.BG_SUBTLE);
+        bar.setForeground(Ui.ACCENT);
+        bar.setBorderPainted(false);
+
+        panel.add(label, BorderLayout.NORTH);
+        panel.add(bar, BorderLayout.CENTER);
+        dialog.setContentPane(panel);
+        dialog.setSize(440, 132);
+        dialog.setResizable(false);
+        dialog.setLocationRelativeTo(this);
+
+        new SwingWorker<java.nio.file.Path, Integer>() {
+            @Override
+            protected java.nio.file.Path doInBackground() throws Exception {
+                java.nio.file.Path target = java.nio.file.Files
+                        .createTempFile("ChaimieDesktop-Setup-", ".exe");
+                return Updater.downloadUpdate(info.url(), target, value -> publish(value));
+            }
+
+            @Override
+            protected void process(List<Integer> values) {
+                bar.setValue(values.get(values.size() - 1));
+            }
+
+            @Override
+            protected void done() {
+                dialog.dispose();
+                try {
+                    java.nio.file.Path file = get();
+                    new ProcessBuilder(file.toString()).start();
+                    dispose();
+                    System.exit(0);
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(ChaimieDesktopApp.this,
+                            i18n.format("update.errorBody", rootMessage(ex)),
+                            i18n.t("update.errorTitle"), JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        }.execute();
+
+        dialog.setVisible(true);
     }
 
     private String rootMessage(Throwable throwable) {

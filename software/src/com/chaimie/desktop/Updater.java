@@ -1,14 +1,19 @@
 package com.chaimie.desktop;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.StringReader;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Properties;
+import java.util.function.IntConsumer;
 
 /** Reads the small version manifest from the downloads repository on GitHub. */
 public final class Updater {
@@ -48,6 +53,35 @@ public final class Updater {
             return null;
         }
         return new UpdateInfo(version, url, properties.getProperty("notes", "").trim());
+    }
+
+    public static Path downloadUpdate(String url, Path target, IntConsumer progress)
+            throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+                .timeout(Duration.ofMinutes(5))
+                .header("User-Agent", "ChaimieLauncher/" + ChaimieDesktopApp.VERSION)
+                .GET()
+                .build();
+        HttpResponse<InputStream> response = CLIENT.send(request,
+                HttpResponse.BodyHandlers.ofInputStream());
+        if (response.statusCode() != 200) {
+            throw new IOException("GitHub HTTP " + response.statusCode());
+        }
+        long total = response.headers().firstValueAsLong("Content-Length").orElse(-1L);
+        try (InputStream input = response.body();
+             OutputStream output = Files.newOutputStream(target)) {
+            byte[] buffer = new byte[16384];
+            long read = 0;
+            int count;
+            while ((count = input.read(buffer)) >= 0) {
+                output.write(buffer, 0, count);
+                read += count;
+                if (total > 0 && progress != null) {
+                    progress.accept((int) Math.min(100, read * 100 / total));
+                }
+            }
+        }
+        return target;
     }
 
     public static boolean isNewer(String remote, String local) {
