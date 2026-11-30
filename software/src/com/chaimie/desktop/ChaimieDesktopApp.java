@@ -27,9 +27,6 @@ public class ChaimieDesktopApp extends JFrame {
 
     private static final String DISCORD = "https://discord.gg/gscmWhFmUf";
     private static final String STEAM = "https://steamcommunity.com/groups/Chaimie2026";
-    private static final String YOUTUBE = "https://www.youtube.com/channel/UClqbXr4DYwYwYUkMYdD741g";
-    private static final String TWITCH = "https://www.twitch.tv/chaimie2026";
-    private static final String X = "https://x.com/Chaimie2026";
 
     private final I18n i18n = I18n.get();
     private final CardLayout cardLayout = new CardLayout();
@@ -490,15 +487,12 @@ public class ChaimieDesktopApp extends JFrame {
                 i18n.t("community.lead")));
         content.add(Box.createVerticalStrut(20));
 
-        Ui.Card socials = Ui.card(new GridLayout(2, 3, 12, 12));
+        Ui.Card socials = Ui.card(new GridLayout(1, 3, 12, 12));
         socials.setAlignmentX(Component.LEFT_ALIGNMENT);
-        socials.setMaximumSize(new Dimension(Integer.MAX_VALUE, 210));
+        socials.setMaximumSize(new Dimension(Integer.MAX_VALUE, 92));
         socials.add(socialButton(i18n.t("community.discord"), DISCORD));
         socials.add(socialButton(i18n.t("community.steam"), STEAM));
         socials.add(socialButton(i18n.t("community.github"), GITHUB));
-        socials.add(socialButton(i18n.t("community.youtube"), YOUTUBE));
-        socials.add(socialButton(i18n.t("community.twitch"), TWITCH));
-        socials.add(socialButton(i18n.t("community.x"), X));
         content.add(socials);
         content.add(Box.createVerticalStrut(20));
 
@@ -531,9 +525,9 @@ public class ChaimieDesktopApp extends JFrame {
     }
 
     private JButton copyRow(String label, String value) {
-        JButton button = Ui.ghostButton(label + " · " + value, () -> {
+        JButton button = Ui.ghostButton(label + " · " + i18n.t("action.copy"), () -> {
             Ui.copy(value);
-            setStatus(i18n.format("status.copied", value));
+            setStatus(i18n.t("status.copiedSimple"));
         });
         button.setFont(Ui.SANS_SMALL);
         button.setAlignmentX(Component.LEFT_ALIGNMENT);

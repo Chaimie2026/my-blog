@@ -125,10 +125,10 @@ public final class I18n {
             case EN -> "Java {0} · no bundled runtime";
             default -> "Java {0} · 未內建執行環境";
         });
-        put("status.copied", switch (lang) {
-            case ZH_HANS -> "已复制：{0}";
-            case EN -> "Copied: {0}";
-            default -> "已複製：{0}";
+        put("status.copiedSimple", switch (lang) {
+            case ZH_HANS -> "已复制";
+            case EN -> "Copied";
+            default -> "已複製";
         });
         put("update.notesEmpty", switch (lang) {
             case ZH_HANS -> "（无更新说明）";
@@ -213,9 +213,6 @@ public final class I18n {
         put("community.discord", "Discord 社群");
         put("community.steam", "Steam 群組");
         put("community.github", "GitHub");
-        put("community.youtube", "YouTube");
-        put("community.twitch", "Twitch");
-        put("community.x", "X");
         put("community.mail.title", "信箱");
         put("community.qq", "QQ 信箱");
         put("community.outlook", "Outlook 信箱");
@@ -327,9 +324,6 @@ public final class I18n {
         put("community.discord", "Discord 社区");
         put("community.steam", "Steam 群组");
         put("community.github", "GitHub");
-        put("community.youtube", "YouTube");
-        put("community.twitch", "Twitch");
-        put("community.x", "X");
         put("community.mail.title", "邮箱");
         put("community.qq", "QQ 邮箱");
         put("community.outlook", "Outlook 邮箱");
@@ -441,9 +435,6 @@ public final class I18n {
         put("community.discord", "Discord server");
         put("community.steam", "Steam group");
         put("community.github", "GitHub");
-        put("community.youtube", "YouTube");
-        put("community.twitch", "Twitch");
-        put("community.x", "X");
         put("community.mail.title", "Email");
         put("community.qq", "QQ Mail");
         put("community.outlook", "Outlook Mail");

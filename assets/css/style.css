@@ -1529,6 +1529,21 @@ button {
   margin-top: 16px;
 }
 
+.contact-cards {
+  margin-top: 22px;
+}
+
+.mail-link__arrow {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: color 0.2s var(--ease);
+}
+
+.mail-link:hover .mail-link__arrow {
+  color: var(--accent);
+}
+
 .mail-link {
   display: flex;
   align-items: center;
