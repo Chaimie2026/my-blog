@@ -214,6 +214,10 @@ public final class Ui {
                 font = solidFont;
                 codePoint = 0xF0C0;
             }
+            case "lock" -> {
+                font = solidFont;
+                codePoint = 0xF023;
+            }
             default -> {
                 font = null;
                 codePoint = 0;
@@ -240,6 +244,40 @@ public final class Ui {
             int y = (size - metrics.getHeight()) / 2 + metrics.getAscent();
             g2.drawString(initial, x, y);
         }
+        g2.dispose();
+        return new ImageIcon(image);
+    }
+
+    /** Simple isometric grass-block mark used by the Minecraft module. */
+    public static ImageIcon minecraftIcon(int size) {
+        BufferedImage image = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = image.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        float s = size;
+        int cx = size / 2;
+        int top = (int) (s * 0.10f);
+        int upper = (int) (s * 0.33f);
+        int mid = (int) (s * 0.55f);
+        int lower = (int) (s * 0.72f);
+        int bottom = (int) (s * 0.93f);
+        int left = (int) (s * 0.07f);
+        int right = (int) (s * 0.93f);
+
+        Polygon topFace = new Polygon(new int[]{cx, right, cx, left}, new int[]{top, upper, mid, upper}, 4);
+        Polygon leftFace = new Polygon(new int[]{left, cx, cx, left}, new int[]{upper, mid, bottom, lower}, 4);
+        Polygon rightFace = new Polygon(new int[]{right, cx, cx, right}, new int[]{upper, mid, bottom, lower}, 4);
+
+        g2.setColor(new Color(0x6FBF4A));
+        g2.fill(topFace);
+        g2.setColor(new Color(0x8B5A2B));
+        g2.fill(leftFace);
+        g2.setColor(new Color(0x6B4320));
+        g2.fill(rightFace);
+        g2.setColor(new Color(0x23301C));
+        g2.setStroke(new BasicStroke(Math.max(1f, s * 0.02f)));
+        g2.draw(topFace);
+        g2.draw(leftFace);
+        g2.draw(rightFace);
         g2.dispose();
         return new ImageIcon(image);
     }

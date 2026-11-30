@@ -158,10 +158,16 @@ public final class I18n {
     private void addTraditional() {
         put("nav.home", "首頁");
         put("nav.notes", "最新筆記");
+        put("nav.games", "遊戲區");
         put("nav.community", "社群");
         put("nav.about", "關於");
         put("nav.privacy", "隱私政策");
         put("nav.label", "導覽");
+        put("games.eyebrow", "GAMES");
+        put("games.title", "遊戲區");
+        put("games.lead", "一個已經開放，另外兩個還在整理中。");
+        put("games.ready", "已開放");
+        put("games.locked", "尚未解鎖");
         put("lang.label", "語言");
         put("win.min", "最小化");
         put("win.max", "最大化");
@@ -269,10 +275,16 @@ public final class I18n {
     private void addSimplified() {
         put("nav.home", "首页");
         put("nav.notes", "最新笔记");
+        put("nav.games", "游戏区");
         put("nav.community", "社区");
         put("nav.about", "关于");
         put("nav.privacy", "隐私政策");
         put("nav.label", "导航");
+        put("games.eyebrow", "GAMES");
+        put("games.title", "游戏区");
+        put("games.lead", "一个已经开放，另外两个还在整理中。");
+        put("games.ready", "已开放");
+        put("games.locked", "尚未解锁");
         put("lang.label", "语言");
         put("win.min", "最小化");
         put("win.max", "最大化");
@@ -380,10 +392,16 @@ public final class I18n {
     private void addEnglish() {
         put("nav.home", "Home");
         put("nav.notes", "Notes");
+        put("nav.games", "Games");
         put("nav.community", "Community");
         put("nav.about", "About");
         put("nav.privacy", "Privacy");
         put("nav.label", "Navigation");
+        put("games.eyebrow", "GAMES");
+        put("games.title", "Games");
+        put("games.lead", "One is open; the other two are still being prepared.");
+        put("games.ready", "Available");
+        put("games.locked", "Locked");
         put("lang.label", "Language");
         put("win.min", "Minimize");
         put("win.max", "Maximize");

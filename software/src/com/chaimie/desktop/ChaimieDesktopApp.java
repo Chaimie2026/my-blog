@@ -121,6 +121,7 @@ public class ChaimieDesktopApp extends JFrame {
         detailHost = new JPanel(new BorderLayout());
         detailHost.setOpaque(false);
         pagesPanel.add(detailHost, "detail");
+        pagesPanel.add(buildGamesPage(), "games");
         pagesPanel.add(buildCommunityPage(), "community");
         pagesPanel.add(buildAboutPage(), "about");
         pagesPanel.add(buildPrivacyPage(), "privacy");
@@ -201,6 +202,7 @@ public class ChaimieDesktopApp extends JFrame {
         nav.setBorder(new EmptyBorder(8, 10, 8, 10));
         addNav(nav, "home", i18n.t("nav.home"));
         addNav(nav, "notes", i18n.t("nav.notes"));
+        addNav(nav, "games", i18n.t("nav.games"));
         addNav(nav, "community", i18n.t("nav.community"));
         addNav(nav, "about", i18n.t("nav.about"));
         addNav(nav, "privacy", i18n.t("nav.privacy"));
@@ -479,6 +481,44 @@ public class ChaimieDesktopApp extends JFrame {
         actions.add(Ui.ghostButton(i18n.t("action.back"), () -> showPage("notes")));
         content.add(actions);
         return content;
+    }
+
+    private JScrollPane buildGamesPage() {
+        JPanel content = pageContent();
+        content.add(pageHeader(i18n.t("games.eyebrow"), i18n.t("games.title"),
+                i18n.t("games.lead")));
+        content.add(Box.createVerticalStrut(20));
+
+        JPanel modules = Ui.transparent(new GridLayout(1, 3, 14, 14));
+        modules.setAlignmentX(Component.LEFT_ALIGNMENT);
+        modules.setMaximumSize(new Dimension(Integer.MAX_VALUE, 196));
+        modules.add(gameCard("Minecraft", i18n.t("games.ready"), true));
+        modules.add(gameCard("?", i18n.t("games.locked"), false));
+        modules.add(gameCard("?", i18n.t("games.locked"), false));
+        content.add(modules);
+        return scrollPage(content);
+    }
+
+    private JComponent gameCard(String title, String status, boolean unlocked) {
+        Ui.Card card = Ui.card(null);
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+
+        JPanel art = Ui.transparent(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        art.setAlignmentX(Component.CENTER_ALIGNMENT);
+        art.add(new JLabel(unlocked ? Ui.minecraftIcon(50) : Ui.icon("lock", 34, Ui.MUTED)));
+        card.add(art);
+        card.add(Box.createVerticalStrut(10));
+
+        JLabel name = Ui.label(title, unlocked ? Ui.SANS_BOLD : Ui.HEADING,
+                unlocked ? Ui.TEXT : Ui.TEXT_SOFT);
+        name.setAlignmentX(Component.CENTER_ALIGNMENT);
+        card.add(name);
+        card.add(Box.createVerticalStrut(4));
+
+        JLabel state = Ui.label(status, Ui.SANS_SMALL, unlocked ? Ui.ACCENT : Ui.MUTED);
+        state.setAlignmentX(Component.CENTER_ALIGNMENT);
+        card.add(state);
+        return card;
     }
 
     private JScrollPane buildCommunityPage() {
