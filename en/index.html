@@ -65,7 +65,7 @@
         <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">Gamer Logbook</p>
         <h1 class="reveal" data-i18n-html="hero.title">The little things in games<br>are worth <em>writing down</em>.</h1>
         <div class="hero__meta reveal">
-          <span data-i18n-html="hero.stat.posts"><strong>3</strong> notes</span>
+          <span data-i18n-html="hero.stat.posts"><strong>4</strong> notes</span>
           <span data-i18n-html="hero.stat.founded">Started in <strong>2026</strong></span>
           <span data-i18n-html="hero.stat.discord"><strong>Discord</strong> community</span>
           <span data-i18n-html="hero.stat.steam"><strong>Steam</strong> group</span>
@@ -142,9 +142,37 @@
       <div class="tag-bar" role="group" aria-label="依標籤篩選">
         <button class="tag-chip is-active" type="button" data-tag-filter="全部" data-i18n="tag.all" aria-pressed="true">All</button>
         <button class="tag-chip" type="button" data-tag-filter="公告" data-i18n="tag.notice" aria-pressed="false">Notices</button>
+        <button class="tag-chip" type="button" data-tag-filter="置顶公告" data-i18n="tag.pinned" aria-pressed="false">Pinned</button>
       </div>
 
       <div class="post-grid" data-post-grid="">
+        <!-- 文章 8 -->
+        <article class="post-card reveal" data-tags="公告" data-pinned="true" data-search="Software page fixed and temporarily locked, plus this round's small fixes Fixed the software page's missing styles and broken language switch, resolved the cn 404, and locked the page while a few things are still being fixed. Also: launcher icons, a Games section and trilingual PDFs. Notice">
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <span>December 2, 2026</span>
+              <span class="dot"></span>
+              <span>4 min read</span>
+              <span class="tag">Notice</span>
+            </div>
+            <h3 class="post-card__title">
+              <a href="posts/site-fixes-and-software-lock.html">Software page fixed and temporarily locked, plus this round's small fixes</a>
+            </h3>
+            <p class="post-card__excerpt">
+              Fixed the software page's missing styles and broken language switch, resolved the cn 404, and locked the page while a few things are still being fixed. Also: launcher icons, a Games section and trilingual PDFs.
+            </p>
+            <a class="post-card__more" href="posts/site-fixes-and-software-lock.html">
+              <span data-i18n="posts.more">Read more</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="post-card__cover">
+            <img src="../assets/img/code-review-cover.png" alt="Cover art for the software page fix and site maintenance" width="1600" height="900" loading="lazy">
+          </div>
+        </article>
+
         <!-- 文章 7 -->
         <article class="post-card reveal" data-tags="公告" data-search="Chaimie Launcher 2.0.0 is out · Site update notes Launcher 2.0.0 released; features and changelog are inside the app under About → What's new. Announcement">
           <div class="post-card__body">

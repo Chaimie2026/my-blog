@@ -65,7 +65,7 @@
         <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">Gamer Logbook</p>
         <h1 class="reveal" data-i18n-html="hero.title">遊戲裡的這些事，<br>值得被<em>記錄下來</em>。</h1>
         <div class="hero__meta reveal">
-          <span data-i18n-html="hero.stat.posts"><strong>3</strong> 篇筆記</span>
+          <span data-i18n-html="hero.stat.posts"><strong>4</strong> 篇筆記</span>
           <span data-i18n-html="hero.stat.founded">始於 <strong>2026</strong> 年</span>
           <span data-i18n-html="hero.stat.discord"><strong>Discord</strong> 社群</span>
           <span data-i18n-html="hero.stat.steam"><strong>Steam</strong> 群組</span>
@@ -142,9 +142,37 @@
       <div class="tag-bar" role="group" aria-label="依標籤篩選">
         <button class="tag-chip is-active" type="button" data-tag-filter="全部" data-i18n="tag.all" aria-pressed="true">全部</button>
         <button class="tag-chip" type="button" data-tag-filter="公告" data-i18n="tag.notice" aria-pressed="false">公告</button>
+        <button class="tag-chip" type="button" data-tag-filter="置顶公告" data-i18n="tag.pinned" aria-pressed="false">置顶公告</button>
       </div>
 
       <div class="post-grid" data-post-grid="">
+        <!-- 文章 8 -->
+        <article class="post-card reveal" data-tags="公告" data-pinned="true" data-search="軟體頁修復與暫時上鎖，以及這一輪的零碎處理 修好軟體頁樣式與語言切換、處理 cn 頁面 404；軟體頁因還有東西沒修好暫時上鎖，同步整理啟動器圖標、遊戲區與三語公告 PDF。 公告">
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <span>2026 年 12 月 2 日</span>
+              <span class="dot"></span>
+              <span>4 分鐘閱讀</span>
+              <span class="tag">公告</span>
+            </div>
+            <h3 class="post-card__title">
+              <a href="posts/site-fixes-and-software-lock.html">軟體頁修復與暫時上鎖，以及這一輪的零碎處理</a>
+            </h3>
+            <p class="post-card__excerpt">
+              修好軟體頁樣式與語言切換、處理 cn 頁面 404；軟體頁因還有東西沒修好暫時上鎖，同步整理啟動器圖標、遊戲區與三語公告 PDF。
+            </p>
+            <a class="post-card__more" href="posts/site-fixes-and-software-lock.html">
+              <span data-i18n="posts.more">閱讀全文</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="post-card__cover">
+            <img src="assets/img/code-review-cover.png" alt="軟體頁修復與網站維護封面" width="1600" height="900" loading="lazy">
+          </div>
+        </article>
+
         <!-- 文章 7 -->
         <article class="post-card reveal" data-tags="公告" data-search="柴米啟動器 2.0.0 已發佈 · 網站更新說明 啟動器 2.0.0 已發佈，功能與更新日誌請在應用程式「關於 → 最新消息」查看。 公告">
           <div class="post-card__body">

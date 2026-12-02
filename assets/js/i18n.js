@@ -62,7 +62,7 @@ window.SITE_I18N = {
     /* ---------- 首页 ---------- */
     "hero.eyebrow": "Gamer Logbook",
     "hero.title": "游戏里的这些事，<br />值得被<em>记录下来</em>。",
-    "hero.stat.posts": "<strong>3</strong> 篇笔记",
+    "hero.stat.posts": "<strong>4</strong> 篇笔记",
     "hero.stat.founded": "始于 <strong>2026</strong> 年",
     "hero.stat.discord": "<strong>Discord</strong> 社区",
     "hero.stat.steam": "<strong>Steam</strong> 群组",
@@ -79,6 +79,7 @@ window.SITE_I18N = {
     "posts.search": "搜索游戏或标签…",
     "tag.all": "全部",
     "tag.notice": "公告",
+    "tag.pinned": "置顶公告",
     "tag.coop": "联机",
     "tag.rec": "推荐",
     "tag.guide": "攻略",
@@ -411,7 +412,7 @@ window.SITE_I18N = {
     /* ---------- Home ---------- */
     "hero.eyebrow": "Gamer Logbook",
     "hero.title": "The little things in games<br />are worth <em>writing down</em>.",
-    "hero.stat.posts": "<strong>3</strong> notes",
+    "hero.stat.posts": "<strong>4</strong> notes",
     "hero.stat.founded": "Started in <strong>2026</strong>",
     "hero.stat.discord": "<strong>Discord</strong> community",
     "hero.stat.steam": "<strong>Steam</strong> group",
@@ -428,6 +429,7 @@ window.SITE_I18N = {
     "posts.search": "Search games or tags…",
     "tag.all": "All",
     "tag.notice": "Notices",
+    "tag.pinned": "Pinned",
     "tag.coop": "Co-op",
     "tag.rec": "Picks",
     "tag.guide": "Guides",

@@ -364,7 +364,15 @@
           ).toLowerCase();
           var tags = (card.getAttribute("data-tags") || "").split("|");
           var matchText = !q || text.indexOf(q) !== -1;
-          var matchTag = activeTag === "全部" || tags.indexOf(activeTag) !== -1;
+          var pinned = card.hasAttribute("data-pinned");
+          var matchTag;
+          if (activeTag === "置顶公告") {
+            matchTag = pinned;
+          } else if (activeTag === "全部") {
+            matchTag = !pinned;
+          } else {
+            matchTag = !pinned && tags.indexOf(activeTag) !== -1;
+          }
           var show = matchText && matchTag;
           card.classList.toggle("is-hidden", !show);
           if (show) visible++;

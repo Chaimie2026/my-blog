@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software page fixed and temporarily locked, plus this round's small fixes · 柴米 Chaimie</title>
+  <meta name="description" content="Fixed the software page's missing styles and broken language switch, resolved the cn 404, and locked the software page while a few things are still being fixed. Also: launcher icons, a Games section and trilingual PDFs.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Software page fixed and temporarily locked, plus this round's small fixes · 柴米 Chaimie">
+  <meta property="og:description" content="Fixed the software page's missing styles and broken language switch, resolved the cn 404, and locked the software page while a few things are still being fixed. Also: launcher icons, a Games section and trilingual PDFs.">
+  <meta property="og:url" content="https://chaimie2026.github.io/my-blog/en/posts/site-fixes-and-software-lock.html">
+  <meta property="og:image" content="https://chaimie2026.github.io/my-blog/assets/img/code-review-cover.png">
+  <meta property="og:site_name" content="柴米 · Chaimie">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <link rel="canonical" href="https://chaimie2026.github.io/my-blog/en/posts/site-fixes-and-software-lock.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://chaimie2026.github.io/my-blog/posts/site-fixes-and-software-lock.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chaimie2026.github.io/my-blog/cn/posts/site-fixes-and-software-lock.html">
+  <link rel="alternate" hreflang="en" href="https://chaimie2026.github.io/my-blog/en/posts/site-fixes-and-software-lock.html">
+  <link rel="alternate" hreflang="x-default" href="https://chaimie2026.github.io/my-blog/posts/site-fixes-and-software-lock.html">
+  <link rel="icon" href="../../assets/img/favicon-64.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到正文</a>
+  <div class="reading-progress" data-reading-progress=""></div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <a class="brand__mark" href="https://b23.tv/xc0oCOj" target="_blank" rel="noopener" aria-label="Bilibili">
+          <img src="../../assets/img/logo.png" alt="柴米 Chaimie 標誌" width="32" height="32">
+        </a>
+        <a class="brand__text" href="../../index.html">
+          <span>柴米</span>
+          <span class="brand__sub">CHAIMIE</span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="../../index.html" data-i18n="nav.home">Home</a>
+        <a href="../../index.html#posts" data-i18n="nav.posts">Posts</a>
+        <a href="../../index.html#community" data-i18n="nav.community">Community</a>
+        <a href="../../about.html" data-i18n="nav.about">About</a>
+        <a href="../../software.html" data-i18n="nav.software">Software</a>
+        <a class="nav-dev" href="../../404.html" data-i18n="nav.dev">In development</a>
+      </nav>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="lang-switch" role="group" aria-label="語言 / Language"><a href="../../posts/site-fixes-and-software-lock.html" lang="zh-Hant" hreflang="zh-Hant">繁</a>
+          <a href="../cn/posts/site-fixes-and-software-lock.html" lang="zh-Hans" hreflang="zh-Hans">简</a>
+          <a href="site-fixes-and-software-lock.html" lang="en" hreflang="en" aria-current="true">EN</a></div>
+        <button class="nav-toggle" type="button" data-nav-toggle="" aria-label="展開選單" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle="" aria-label="切換明暗主題">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="post-page">
+    <div class="container">
+      <article>
+        <header class="post-header">
+          <a class="back-link" href="../../index.html#posts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+            <span>Back to posts</span>
+          </a>
+          <h1>Software page fixed and temporarily locked, plus this round's small fixes</h1>
+          <div class="post-header__meta">
+            <span>December 2, 2026</span>
+            <span class="dot"></span>
+            <span>4 min read</span>
+            <span class="dot"></span>
+            <span class="tag">Notice</span>
+          </div>
+        </header>
+
+        <figure class="post-cover">
+          <img src="../../assets/img/code-review-cover.png" alt="Cover art for the software page fix and site maintenance" width="1600" height="900">
+        </figure>
+
+        <div class="prose">
+<p>This round was mostly bug fixes and loose ends. The software page's styles and language switch are back to normal; the page itself is temporarily locked while a few things are still being fixed.</p>
+
+<h2>1. Software page: missing styles, broken language switch, and the cn 404</h2>
+<p>What it looked like: the software page turned into plain text with no layout, colors or icons; the 繁 / 简 / EN switch did nothing; and cn/software.html showed the GitHub Pages 404 page.</p>
+<p>The cause: during the previous release, the repository root's software.html was overwritten by the English version. That version uses <code>../assets/...</code> paths, which resolve to <code>/assets/...</code> when the page sits at the site root, so the CSS and JavaScript all 404'd. The language links were also offset to <code>/cn/</code> and <code>/en/</code>, which made the simplified Chinese page look missing.</p>
+<p>The fix: restore the Traditional Chinese root page, check asset paths and language links page by page, redeploy, and verify online. All three language pages now load normally, with styles and switching restored.</p>
+
+<h2>2. The software page is temporarily locked</h2>
+<p>The software page now shows only a password field. Its content is stored encrypted, the password is not written in the source, and a wrong entry reveals nothing; the correct one decrypts the content in the browser.</p>
+<p>The reason is simple: a few things are still not fixed, so it is locked for now. It will reopen once that work is done; no separate notice needed.</p>
+
+<h2>3. Launcher: brand icons and a Games section</h2>
+<ul>
+<li>The Discord, Steam and GitHub community buttons now use brand icons.</li>
+<li>The QQ Mail, Outlook and QQ Group contact rows have matching icons.</li>
+<li>The icons use a font bundled into the app, so they do not depend on system fonts.</li>
+<li>The sidebar has a new Games section: Minecraft is open, while the other two modules show a lock and a question mark for now.</li>
+</ul>
+
+<h2>4. Downloads and announcement PDFs</h2>
+<ul>
+<li>The launcher, installer and both source archives were rebuilt; the installer's SHA-256 has changed.</li>
+<li>Both announcement reports (content cleanup and code review) now have Traditional Chinese, Simplified Chinese and English PDF editions.</li>
+<li>Each announcement links to the PDF for the current language, and the filenames indicate the language.</li>
+</ul>
+
+<h2>5. Verification</h2>
+<ul>
+<li>Software page in all three languages: loads normally, with styles and language switching working.</li>
+<li>Password gate: a wrong password only shows a hint; the correct one decrypts. Neither the password nor the plain text appears in the source.</li>
+<li>Announcement PDFs: all six files download, with covers and code blocks rendering correctly.</li>
+</ul>
+
+<p>If you still see the old page, force a refresh (Ctrl+F5) or wait a few minutes for the cache to update.</p>
+        </div>
+
+        <footer class="post-footer">
+          <div class="post-tags">
+            <span class="tag">Notice</span>
+            <span class="tag">Site maintenance</span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <div class="site-footer__brand">柴米 · Chaimie</div>
+          <p data-i18n="footer.desc">遊戲筆記與玩家社群。記錄連線日常、沙盒與劇情遊戲，歡迎一起玩。</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="../../index.html" data-i18n="nav.home">Home</a>
+          <a href="../../index.html#posts" data-i18n="nav.posts">Posts</a>
+          <a href="../../about.html" data-i18n="footer.about">關於與聯絡</a>
+          <a href="https://discord.gg/gscmWhFmUf" target="_blank" rel="noopener">Discord</a>
+          <a href="https://steamcommunity.com/groups/Chaimie2026" target="_blank" rel="noopener">Steam</a>
+          <a href="https://github.com/Chaimie2026" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span data-i18n="footer.rights">© 2026 柴米（Chaimie） · 保留所有權利</span>
+        <span data-i18n="footer.hosted">由 GitHub Pages 託管 · 純靜態零依賴</span>
+        <span data-i18n="footer.made">由 https://www.trae.cn/ AI 製作</span>
+      </div>
+      <div class="site-footer__legal">
+        <a href="../../legal.html" data-i18n="footer.legal">法律資訊與免責聲明</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../../privacy.html" data-i18n="footer.privacy">隱私政策</a>
+      </div>
+      <div class="site-footer__source">
+        <a href="https://github.com/Chaimie2026/chaimie2026-11-28" target="_blank" rel="noopener" data-i18n="footer.source">原始碼（GitHub）</a>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <a href="../../ppt.html" data-i18n="footer.ppt">課程簡報</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body></html>
