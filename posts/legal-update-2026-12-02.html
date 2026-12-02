@@ -108,7 +108,17 @@
 <li>三處外部連結列表統一為 Discord、Steam、Bilibili、YouTube、Twitch、X、GitHub、QQ／騰訊。</li>
 </ul>
 
-<h2>四、驗證與發佈</h2>
+<h2>四、這一輪的程式改動</h2>
+<ul>
+<li><strong>軟體頁加密與解鎖</strong>（software.html、cn/software.html、en/software.html、assets/js/main.js、assets/css/style.css）：三語頁面內容改為 AES-GCM 密文，原始碼不保存明文訪問密碼；輸入正確密碼後才在瀏覽器內解密顯示，輸錯看不到內容。解密結果以 sessionStorage 依語言暫存，關閉分頁即清除；解密完成後才初始化下載按鈕。</li>
+<li><strong>軟體頁修復</strong>（software.html、assets/css/style.css）：根目錄軟體頁曾被英文版覆蓋，造成樣式、圖示與語言切換失效，cn/software.html 一度 404；已修回，三語頁面與語言切換恢復正常。</li>
+<li><strong>公告置頂篩選</strong>（index.html、cn/index.html、en/index.html、assets/js/main.js）：新增「置頂公告」分類；置頂公告不列入「全部」與「公告」，只在該分類以卡片顯示；同步文章數。</li>
+<li><strong>下載彈窗</strong>（assets/js/downloads.js）：移除重複的同意勾選框與按鈕禁用邏輯，改為按下下載即表示已知悉隱私政策；首次啟動桌面軟體仍需勾選同意；下載按鈕改為解密後動態初始化。</li>
+<li><strong>法律與隱私文本</strong>（legal.html、privacy.html 三語、software/src/resources/content/{zh-Hant,zh-Hans,en}/privacy.html、software/src/com/chaimie/desktop/I18n.java）：隱私政策統一 2.1 並補齊本機儲存、桌面寫入、聯網、同意流程、未成年人與第三方資料；法律聲明按《民法典》第 496、497、506 條收窄免責與修訂，更正商標歸屬，統一外部連結；格式條款改為條件式並補《消費者權益保護法》第 26 條；桌面端三份隱私副本同步，版本標示更新。</li>
+<li><strong>公告與站點</strong>（posts/、cn/posts/、en/posts/、sitemap.xml、assets/js/i18n.js）：新增三語常規公告與置頂公告共 6 頁，sitemap 增加 6 個網址；移除已失效的法律頁 i18n 鍵值。</li>
+</ul>
+
+<h2>五、驗證與發佈</h2>
 <p>三語頁面已逐頁檢查，桌面端隱私頁與網站版本同步；安裝包已重建。若你看到舊版內容，強制重新整理即可。</p>
         </div>
 

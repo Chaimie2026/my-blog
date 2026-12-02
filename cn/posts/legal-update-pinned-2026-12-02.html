@@ -90,6 +90,15 @@
 <li>未成年人条款改为未满 14 岁；不主动面向或收集儿童数据。</li>
 <li>软件页仍因还有东西没修好而暂时上锁，整理完会再开放。</li>
 </ul>
+<h2>这一轮的代码改动</h2>
+<ul>
+<li><strong>软件页加密与解锁</strong>（software.html、cn/software.html、en/software.html、assets/js/main.js、assets/css/style.css）：三语页面内容改为 AES-GCM 密文，源代码不保存明文访问密码；输入正确密码后才在浏览器内解密显示，输错看不到内容。解密结果用 sessionStorage 按语言临时保存，关闭标签页即清除；解密完成后才初始化下载按钮。</li>
+<li><strong>软件页修复</strong>（software.html、assets/css/style.css）：根目录软件页曾被英文版覆盖，造成样式、图标与语言切换失效，cn/software.html 一度 404；已修回，三语页面与语言切换恢复正常。</li>
+<li><strong>公告置顶筛选</strong>（index.html、cn/index.html、en/index.html、assets/js/main.js）：新增「置顶公告」分类；置顶公告不列入「全部」与「公告」，只在该分类以卡片显示；同步文章数。</li>
+<li><strong>下载弹窗</strong>（assets/js/downloads.js）：移除重复的同意勾选框与按钮禁用逻辑，改为按下下载即表示已知悉隐私政策；首次启动桌面软件仍需勾选同意；下载按钮改为解密后动态初始化。</li>
+<li><strong>法律与隐私文本</strong>（legal.html、privacy.html 三语、software/src/resources/content/{zh-Hant,zh-Hans,en}/privacy.html、software/src/com/chaimie/desktop/I18n.java）：隐私政策统一 2.1 并补齐本机存储、桌面写入、联网、同意流程、未成年人与第三方数据；法律声明按《民法典》第 496、497、506 条收窄免责与修订，更正商标归属，统一外部链接；格式条款改为条件式并补充《消费者权益保护法》第 26 条；桌面端三份隐私副本同步，版本标示更新。</li>
+<li><strong>公告与站点</strong>（posts/、cn/posts/、en/posts/、sitemap.xml、assets/js/i18n.js）：新增三语常规公告与置顶公告共 6 页，sitemap 增加 6 个网址；移除已失效的法律页 i18n 键值。</li>
+</ul>
 <p>完整改动请看<a href="../../posts/legal-update-2026-12-02.html">法律信息更新：隐私政策 2.1 与免责条款收窄</a>。</p>
         </div>
 

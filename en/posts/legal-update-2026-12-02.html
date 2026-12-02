@@ -108,7 +108,17 @@
 <li>The three external-link lists now consistently name Discord, Steam, Bilibili, YouTube, Twitch, X, GitHub and QQ / Tencent.</li>
 </ul>
 
-<h2>4. Verification and release</h2>
+<h2>4. Code changes in this release</h2>
+<ul>
+<li><strong>Software page encryption and unlock</strong> (software.html, cn/software.html, en/software.html, assets/js/main.js, assets/css/style.css): all three pages now store their content as AES-GCM ciphertext, with no plaintext access password in the source. Content is decrypted in the browser only after the correct access password is entered; a wrong password shows nothing. Decrypted content is cached per language in sessionStorage and cleared when the tab closes, and download buttons are initialized only after decryption.</li>
+<li><strong>Software page repair</strong> (software.html, assets/css/style.css): the root software page had been overwritten by the English version, breaking styles, icons and the language switch, and cn/software.html briefly returned 404. All three pages and the language switch now work again.</li>
+<li><strong>Pinned announcement filter</strong> (index.html, cn/index.html, en/index.html, assets/js/main.js): added a Pinned category; pinned posts are excluded from All and Announcements and appear as cards only there; post counts were updated.</li>
+<li><strong>Download modal</strong> (assets/js/downloads.js): removed the duplicate consent checkbox and disabled-button logic. Downloading now indicates awareness of the privacy policy, while first launch of the desktop app still requires ticking agreement; download buttons are initialized dynamically after decryption.</li>
+<li><strong>Legal and privacy texts</strong> (legal.html, privacy.html in three languages, software/src/resources/content/{zh-Hant,zh-Hans,en}/privacy.html, software/src/com/chaimie/desktop/I18n.java): the privacy policy is unified at 2.1 and now covers local storage, desktop writes, network behavior, consent flow, minors and third-party data; the legal notice narrows liability and revision clauses under Articles 496, 497 and 506 of the Civil Code, corrects trademark attribution, unifies external links, makes the standard-term wording conditional and adds Article 26 of the Consumer Protection Law; the three desktop privacy copies are in sync and the version label was updated.</li>
+<li><strong>Announcements and site</strong> (posts/, cn/posts/, en/posts/, sitemap.xml, assets/js/i18n.js): six new pages for the trilingual regular and pinned announcements, six new sitemap URLs, and removal of obsolete legal-page i18n keys.</li>
+</ul>
+
+<h2>5. Verification and release</h2>
 <p>All three language versions were checked page by page, the desktop privacy page matches the site, and the installer was rebuilt. If you still see older content, force a refresh.</p>
         </div>
 
