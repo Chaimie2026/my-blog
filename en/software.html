@@ -52,78 +52,20 @@
 
   <main id="main" class="about-page">
     <div class="container">
-      <div class="about-hero reveal">
-        <p class="hero__eyebrow">Software</p>
-        <h1>Software I use</h1>
-        <p>A short list of the software and tools I actually use, grouped by purpose. All links go to official sites, so this page doubles as my reinstall checklist.</p>
-      </div>
-
-      <div class="profile">
-        <section class="profile__card reveal">
-          <h2>Games &amp; co-op</h2>
-          <p><strong><a href="https://store.steampowered.com/" target="_blank" rel="noopener">Steam</a></strong> — game library, friends, and co-op sessions.</p>
-          <p><strong><a href="https://discord.com/" target="_blank" rel="noopener">Discord</a></strong> — voice chat, group discussions, and planning sessions.</p>
-          <p><strong><a href="https://github.com/Hex-Dragon/PCL2" target="_blank" rel="noopener">PCL2</a></strong> — a Minecraft launcher with version and mod management.</p>
-        </section>
-
-        <section class="profile__card reveal">
-          <h2>Streaming &amp; recording</h2>
-          <p><strong><a href="https://obsproject.com/" target="_blank" rel="noopener">OBS Studio</a></strong> — free, open-source screen recording and streaming.</p>
-          <p><strong><a href="https://www.bilibili.com/" target="_blank" rel="noopener">Bilibili</a></strong> — watching videos, posting clips, and the occasional livestream.</p>
-          <p><strong><a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a></strong> — quick edits and subtitles on desktop and mobile.</p>
-        </section>
-
-        <section class="profile__card reveal">
-          <h2>Everyday tools</h2>
-          <p><strong><a href="https://www.7-zip.org/" target="_blank" rel="noopener">7-Zip</a></strong> — clean, free compression and extraction.</p>
-          <p><strong><a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a></strong> — instant local file search.</p>
-          <p><strong><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a></strong> — how I edit this site's HTML, CSS, and JavaScript.</p>
-        </section>
-
-        <section class="profile__card reveal">
-          <h2>About this page</h2>
-          <p>These are tools I use myself. I don't link to cracked builds or repacked installers — please download from the official sites above. If a link breaks, tell me on Discord or Steam.</p>
-          <div class="game-chips">
-            <span class="game-chip game-chip--accent">Official links</span>
-            <span class="game-chip">Free first</span>
-            <span class="game-chip">Kept updated</span>
-          </div>
-        </section>
-      </div>
-
-      <section class="downloads reveal">
-        <div class="section-head">
-          <div>
-            <p class="hero__eyebrow">Downloads</p>
-            <h2>Downloads</h2>
-          </div>
-          <p>Desktop app, website source, and app source. Please read and accept the Privacy Policy before downloading.</p>
-        </div>
-        <div class="download-grid">
-          <article class="download-card">
-            <span class="download-card__tag">Desktop app · v<span data-release-version>—</span></span>
-            <h3>Chaimie Launcher</h3>
-            <p>A PCL-style Windows launcher. Home, note details, community, about and privacy policy ship with the installer and stay readable offline. Requires Java 17+; no runtime is bundled, and the launcher downloads a trimmed runtime automatically after you accept the privacy policy.</p>
-            <p class="download-card__meta">Windows installer · about 3 MB · Java 17+ required</p>
-            <a class="btn" href="#" data-release-asset="installer">Download installer</a>
-          </article>
-          <article class="download-card">
-            <span class="download-card__tag">Website source · v<span data-release-version>—</span></span>
-            <h3>Website source</h3>
-            <p>HTML / CSS / JavaScript. The full static site: pages, styles, scripts, and assets.</p>
-            <p class="download-card__meta">ZIP · about 2.7 MB</p>
-            <a class="btn btn--ghost" href="#" data-release-asset="web-source">Download ZIP</a>
-          </article>
-          <article class="download-card">
-            <span class="download-card__tag">App source · v<span data-release-version>—</span></span>
-            <h3>Desktop source</h3>
-            <p>Java 17 (Swing) plus the C# launcher. Source code, build scripts, installer script, and instructions.</p>
-            <p class="download-card__meta">ZIP · about 0.7 MB</p>
-            <a class="btn btn--ghost" href="#" data-release-asset="app-source">Download ZIP</a>
-          </article>
-        </div>
-        <p class="download-note">By downloading, you confirm that you have read and agree to the <a href="privacy.html">Privacy Policy</a>. The installer does not bundle Java; the launcher detects Java 17+ and, if it is missing, shows the privacy policy first and then downloads a trimmed runtime from GitHub automatically. The app does not steal, upload, or sell your personal data; update checks only contact GitHub.</p>
+      <section class="software-gate" data-software-gate>
+        <p class="hero__eyebrow">Locked</p>
+        <h1>This page is locked</h1>
+        <p class="software-gate__lead">Enter the password to view the software page.</p>
+        <form class="software-gate__form" data-software-form>
+          <input class="software-gate__input" type="password" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+          <button class="btn" type="submit">Unlock</button>
+        </form>
+        <p class="software-gate__error" data-software-error hidden>Incorrect password. Try again.</p>
       </section>
+
+      <div data-software-content hidden></div>
+      <script type="application/json" data-software-payload>{"v":1,"iter":210000,"salt":"d1VP+Uy3Gp0IRwhWLWCGYA==","iv":"NVj97JOTbGcJdC79","data":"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"}</script>
+
     </div>
   </main>
 

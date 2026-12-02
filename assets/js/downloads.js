@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  var modal = null;
+
+  function initDownloads() {
   var release = window.CHAIMIE_RELEASE;
   if (release) {
     var versionNodes = document.querySelectorAll("[data-release-version]");
@@ -24,7 +27,7 @@
   }
 
   var links = document.querySelectorAll("[data-download]");
-  if (!links.length) return;
+  if (!links.length || modal) return;
 
   var lang = (document.documentElement.lang || "zh-Hant").toLowerCase();
   var copy = lang.indexOf("en") === 0
@@ -60,7 +63,8 @@
           policy: "查看《隱私政策》"
         };
 
-  var modal = document.createElement("div");
+  var modalEl = document.createElement("div");
+  modal = modalEl;
   modal.className = "download-modal";
   modal.hidden = true;
   modal.innerHTML =
@@ -152,4 +156,12 @@
     download.click();
     download.remove();
   });
+  }
+
+  window.initChaimieDownloads = initDownloads;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDownloads);
+  } else {
+    initDownloads();
+  }
 })();

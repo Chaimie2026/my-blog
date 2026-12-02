@@ -2191,3 +2191,53 @@ button {
     flex: 1;
   }
 }
+
+/* ---------- 軟體頁密碼鎖 ---------- */
+.software-gate {
+  max-width: 560px;
+  margin: 10vh auto 14vh;
+}
+
+.software-gate[hidden],
+[data-software-content][hidden] {
+  display: none;
+}
+
+.software-gate h1 {
+  margin: 10px 0 12px;
+}
+
+.software-gate__lead {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.software-gate__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.software-gate__input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s var(--ease);
+}
+
+.software-gate__input:focus {
+  border-color: var(--accent);
+}
+
+.software-gate__error {
+  margin-top: 14px;
+  color: #e35d6a;
+  font-size: 0.9rem;
+}

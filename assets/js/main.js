@@ -197,6 +197,87 @@
     buildNavPreviews();
     initLang();
 
+    /* ---------- 軟體頁密碼鎖（內容以 AES-GCM 加密） ---------- */
+    var gate = document.querySelector("[data-software-gate]");
+    var gateForm = document.querySelector("[data-software-form]");
+    if (gate && gateForm) {
+      var gateInput = gateForm.querySelector('input[type="password"]');
+      var gateError = document.querySelector("[data-software-error]");
+      var gateButton = gateForm.querySelector('button[type="submit"]');
+      var gateContent = document.querySelector("[data-software-content]");
+      var gatePayload = document.querySelector("[data-software-payload]");
+      var gateLang = (document.documentElement.lang || "zh-Hant").toLowerCase();
+      var gateCacheKey = "chaimie-software-content:" + gateLang;
+
+      var base64ToBytes = function (value) {
+        var binary = window.atob(value);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      };
+
+      var showContent = function (html) {
+        gateContent.innerHTML = html;
+        gateContent.hidden = false;
+        gate.hidden = true;
+        gateContent.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("is-in");
+        });
+        if (typeof window.initChaimieDownloads === "function") {
+          window.initChaimieDownloads();
+        }
+      };
+
+      var decryptContent = async function (password, payload) {
+        var encoder = new TextEncoder();
+        var material = await crypto.subtle.importKey(
+          "raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
+        var key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: base64ToBytes(payload.salt), iterations: payload.iter, hash: "SHA-256" },
+          material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        var plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: base64ToBytes(payload.iv) },
+          key, base64ToBytes(payload.data));
+        return new TextDecoder().decode(plain);
+      };
+
+      var cached = null;
+      try {
+        cached = sessionStorage.getItem(gateCacheKey);
+      } catch (error) {}
+      if (cached) {
+        showContent(cached);
+      } else if (gateInput) {
+        gateInput.focus();
+      }
+
+      gateForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!gateInput || !gatePayload) return;
+        if (gateError) gateError.hidden = true;
+        if (gateButton) gateButton.disabled = true;
+        var payload;
+        try {
+          payload = JSON.parse(gatePayload.textContent);
+        } catch (error) {
+          if (gateError) gateError.hidden = false;
+          if (gateButton) gateButton.disabled = false;
+          return;
+        }
+        decryptContent(gateInput.value, payload).then(function (html) {
+          try {
+            sessionStorage.setItem(gateCacheKey, html);
+          } catch (error) {}
+          showContent(html);
+        }).catch(function () {
+          if (gateError) gateError.hidden = false;
+          gateInput.select();
+        }).finally(function () {
+          if (gateButton) gateButton.disabled = false;
+        });
+      });
+    }
+
     /* ---------- 移动端导航 ---------- */
     var navToggle = document.querySelector("[data-nav-toggle]");
     var nav = document.querySelector(".site-nav");
