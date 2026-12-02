@@ -34,7 +34,7 @@
     ? {
         eyebrow: "PRIVACY FIRST",
         title: "Read the Privacy Policy before downloading",
-        body: "The desktop app does not collect, upload, or sell your personal data. It contacts GitHub only to check for updates or, if Java 17+ is missing, to download a trimmed runtime after your consent. By downloading, you confirm that you have read and agree to the Privacy Policy.",
+        body: "The desktop app does not collect, upload, or sell your personal data. It contacts GitHub only to check for updates, download a trimmed runtime after your consent, or download and run an update installer after your confirmation; those requests expose your IP address and may include the app version. By downloading, you confirm that you are aware of the Privacy Policy; on first launch you will still need to tick your agreement.",
         file: "File: ",
         check: "I have read and agree to the Privacy Policy",
         cancel: "Cancel",
@@ -45,7 +45,7 @@
       ? {
           eyebrow: "PRIVACY FIRST",
           title: "下载前请阅读隐私政策",
-          body: "这个软件不会收集、上传或出售你的个人数据；只在检查更新，或缺少 Java 17+ 且你同意隐私政策后下载精简运行时访问 GitHub。下载即表示你已阅读并同意《隐私政策》。",
+          body: "这个软件不会收集、上传或出售你的个人数据；只在检查更新、在你同意后下载精简运行时，或在你确认后下载并执行更新安装包时访问 GitHub。这些请求会让对方看到你的 IP 地址，并可能附带应用版本。下载即表示你已知悉《隐私政策》；首次启动时仍需勾选同意才能继续。",
           file: "文件：",
           check: "我已阅读并同意《隐私政策》",
           cancel: "取消",
@@ -55,7 +55,7 @@
       : {
           eyebrow: "PRIVACY FIRST",
           title: "下載前請閱讀隱私政策",
-          body: "這個軟體不會收集、上傳或出售你的個人資料；只在檢查更新，或缺少 Java 17+ 且你同意隱私政策後下載精簡執行環境時連線 GitHub。下載即表示你已閱讀並同意《隱私政策》。",
+          body: "這個軟體不會收集、上傳或出售你的個人資料；只在檢查更新、在你同意後下載精簡執行環境，或在你確認後下載並執行更新安裝包時連線 GitHub。這些請求會讓對方看到你的 IP 位址，並可能附帶應用程式版本。下載即表示你已知悉《隱私政策》；首次啟動時仍需勾選同意才能繼續。",
           file: "檔案：",
           check: "我已閱讀並同意《隱私政策》",
           cancel: "取消",

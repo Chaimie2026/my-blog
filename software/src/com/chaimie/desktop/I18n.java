@@ -136,9 +136,9 @@ public final class I18n {
             default -> "稍後";
         });
         put("privacy.meta", switch (lang) {
-            case ZH_HANS -> "隐私政策版本 2.0 · 2026 年 11 月 30 日";
-            case EN -> "Privacy Policy version 2.0 · November 30, 2026";
-            default -> "隱私政策版本 2.0 · 2026 年 11 月 30 日";
+            case ZH_HANS -> "隐私政策版本 2.1 · 2026 年 12 月 2 日";
+            case EN -> "Privacy Policy version 2.1 · December 2, 2026";
+            default -> "隱私政策版本 2.1 · 2026 年 12 月 2 日";
         });
         put("splash.loading", switch (lang) {
             case ZH_HANS -> "正在加载本地内容…";
